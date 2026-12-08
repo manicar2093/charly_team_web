@@ -1,6 +1,6 @@
 # SPEC 04 — Página /ropa con catálogo en grid y lightbox de prendas
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 02 (PageLayout/PageHero, ya implementado)
 > **Date:** 2026-12-08
 > **Objective:** Crear la página `/ropa` con un catálogo en grid de las 20 prendas de `officialClothes.ts` (ampliación al click vía lightbox GLightbox), renombrar la ruta `/supplements` → `/suplementos` y enlazar ambas páginas desde el header en lugar del anchor muerto "Productos oficiales".
