@@ -561,6 +561,55 @@ h1, h2, h3, h4, h5, h6 {
 
 
 /*--------------------------------------------------------------
+# Supplement Products (catálogo de suplementos con lightbox)
+--------------------------------------------------------------*/
+/* el <a> es hijo directo de .row: hereda el ancho de .row-cols-* y
+   los gutters de .row > * de Bootstrap (mismo patrón que .official-clothes);
+   position relative ancla el overlay del hint; overflow hidden
+   contiene la img dentro del border-radius */
+.supplement-products a {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+/* frentes panorámicos de ratio mixto (~2:1 a ~3.1:1): altura natural,
+   sin recorte — la foto completa del producto es la miniatura; el
+   reverso (la información) lo muestra el lightbox, no la tarjeta */
+.supplement-products a img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* indicio persistente pegado al borde inferior: en táctil no hay hover,
+   así que existe siempre; fondo translúcido oscuro + icono/texto
+   blancos para contrastar sobre fotos claras u oscuras */
+.supplement-products .supplement-products-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 14px;
+}
+/* sutil intensificación al pasar el puntero (plus en táctil, donde no
+   existe hover) */
+.supplement-products a:hover .supplement-products-hint {
+  background: rgba(0, 0, 0, 0.7);
+}
+.supplement-products a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+
+/*--------------------------------------------------------------
 # Sections General
 --------------------------------------------------------------*/
 section {

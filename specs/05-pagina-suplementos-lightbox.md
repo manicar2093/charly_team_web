@@ -1,6 +1,6 @@
 # SPEC 05 — Página /suplementos: lightbox de información en lugar de flip
 
-> **Status:** Aprobadro
+> **Status:** Aprobado
 > **Depends on:** SPEC 03 (tarjetas flip, implementado), SPEC 04 (patrón GLightbox y ruta `/suplementos`, implementado)
 > **Date:** 2026-12-08
 > **Objective:** Reemplazar el flip de las 6 tarjetas de `/suplementos` por un lightbox GLightbox que muestre el reverso (información nutrimental) en grande al hacer click/tap, con un indicio visual persistente (lupa + texto) sobre la imagen frontal.
