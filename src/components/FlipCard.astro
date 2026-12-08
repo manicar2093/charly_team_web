@@ -1,0 +1,20 @@
+---
+interface Props {
+    imgFrontSrc: string;
+    imgBackSrc: string;
+    imgAlt: string;
+}
+
+const { imgFrontSrc, imgBackSrc, imgAlt } = Astro.props;
+---
+
+<button class="flip-card" type="button" aria-pressed="false">
+    <div class="flip-card-inner">
+        <div class="flip-card-front">
+            <img src={imgFrontSrc} alt={imgAlt} />
+        </div>
+        <div class="flip-card-back">
+            <img src={imgBackSrc} alt={imgAlt} />
+        </div>
+    </div>
+</button>
