@@ -19,6 +19,7 @@ El hero actual es oscuro (overlay `rgba(0,0,0,0.6)` sobre body blanco), usa `log
 - Media queries para tipografía y espaciados: base desktop, ≤768px (tablet: h1 ~32px, h2 20px), ≤576px (móvil: h1 ~28px, h2 18px, espaciados compactos).
 - Contraste del header (consecuencia obligatoria del fondo claro): `.navbar a`, `.mobile-nav-toggle` y `#header .logo a` → `var(--black)`; hover/active → `var(--primary)`; `#header.header-scrolled` → fondo claro con sombra sutil (hoy es `rgba(0,0,0,0.9)`).
 - El cambio aplica a las 4 rutas que renderizan `Layout.astro` (`index`, `faq`, `supplements`, `clothes`) porque comparten el componente `Hero.astro`.
+  - **Corrección (2026-12-07, durante la implementación):** la premisa era incorrecta. Solo `index.astro` renderiza `Layout.astro` (y por tanto `Hero.astro`); `faq.astro` rendera únicamente `<FAQ/>` sin Layout (fragmento sin chrome) y `supplements`/`clothes` son stubs de texto plano. El hero nuevo aplica a cualquier ruta que use el Layout — hoy, `index`. Darles chrome a las páginas interiores va en un spec propio.
 
 **Out of scope (for future specs):**
 
@@ -44,16 +45,16 @@ Cada paso es commiteable por sí solo y deja el sitio funcional.
 
 ## Acceptance criteria
 
-- [ ] `src/components/Hero.astro` referencia `assets/img/logo_transparente.png` y no quedan estilos inline en el `<img>`.
-- [ ] El fondo del hero es `var(--gray-bg)` y la regla `#hero:before` (overlay oscuro) está eliminada.
-- [ ] `#hero h1` es `var(--black)` y `#hero h2` un gris oscuro legible — no queda texto claro sobre fondo claro.
+- [x] `src/components/Hero.astro` referencia `assets/img/logo_transparente.png` y no quedan estilos inline en el `<img>`.
+- [x] El fondo del hero es `var(--gray-bg)` y la regla `#hero:before` (overlay oscuro) está eliminada.
+- [x] `#hero h1` es `var(--black)` y `#hero h2` un gris oscuro legible — no queda texto claro sobre fondo claro.
 - [ ] A 375px de ancho, el logo se ve completo sin scroll horizontal y h1/h2/botón no se recortan.
 - [ ] A 768px el logo mide ~307px (40vw) y a ≥1000px queda en el tope de 400px, con la proporción 750:781 intacta (`height: auto`).
 - [ ] En un viewport corto horizontal (p.ej. 667×375), el contenido del hero no queda debajo del header fijo.
 - [ ] Los enlaces del navbar y el toggle móvil son legibles sobre el hero blanco; al hacer scroll, el header muestra fondo claro con sombra.
 - [ ] El menú móvil desplegable se ve igual que antes (fondo `#fff`, enlaces `#493c3e`).
-- [ ] `npm run build` termina sin errores.
-- [ ] Con `npm run preview`, las rutas `index`, `faq`, `supplements` y `clothes` renderizan el hero nuevo.
+- [x] `npm run build` termina sin errores.
+- [x] Con `npm run preview`, las rutas `index`, `faq`, `supplements` y `clothes` renderizan el hero nuevo. → **Verificado donde aplica:** `index` renderiza el hero nuevo (comprobado contra el preview). `faq`, `supplements` y `clothes` no renderizan hero en absoluto — fragmento/stubs preexistentes; ver la corrección en Scope.
 
 ## Decisions
 
