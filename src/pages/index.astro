@@ -1,15 +1,12 @@
 ---
 import SectionTitle from "../components/SectionTitle.astro";
 import Service from "../components/Service.astro";
-import Slider from "../components/Slider.astro";
 import FAQ from "../components/FAQ.astro";
 import Layout from "../layouts/Layout.astro";
 
 import {services} from "../data/services";
 import {successStoriesSliceItems} from "../data/successStoriesImages";
 import {celebritySlidirImages} from "../data/celebritySliderImages";
-import {officialProducts} from "../data/officialProducts";
-import {officialClothes} from "../data/officialClothes";
 import GridPhotos from "../components/GridPhotos.astro";
 ---
 
@@ -106,26 +103,6 @@ import GridPhotos from "../components/GridPhotos.astro";
                             />
                     ))
                 }
-            </div>
-        </div>
-    </section>
-
-    <section id="official-products" class="official-products">
-        <div class="container">
-            <SectionTitle
-                    title="Productos #CharlyTeam"
-                    subtitle="Nos expandemos para ofrecerte lo"
-                    onBlue="Mejor"
-                    paragraph="¡Los mejores suplementos, accesorios y ropa a tu alcance! ¡De venta en redes sociales!"
-            />
-
-            <div class="row">
-                <div class="col-12">
-                    <Slider items={officialProducts} sliceName="official-products"/>
-                </div>
-                <div class="col-12">
-                    <Slider items={officialClothes} sliceName="official-products"/>
-                </div>
             </div>
         </div>
     </section>
