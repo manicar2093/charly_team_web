@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<!-- ======= Page Hero Section ======= -->
+<section id="page-hero">
+  <div class="page-hero-container">
+    <h1>{title}</h1>
+    <img class="hero-logo" src="assets/img/logo_transparente.png" alt="Logo #CharlyTeam" />
+    <h2>{subtitle}</h2>
+  </div>
+</section><!-- End Page Hero -->
