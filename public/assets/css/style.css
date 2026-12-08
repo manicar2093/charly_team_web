@@ -320,10 +320,10 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   flex-direction: column;
   text-align: center;
-  padding: 110px 15px 0;
+  padding: 10px 15px 0;
 }
 #hero .hero-logo {
-  width: clamp(180px, 40vw, 400px);
+  width: clamp(300px, 40vw, 400px);
   max-width: 100%;
   height: auto;
   margin: 1rem 0;
@@ -424,7 +424,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 110px 15px 2rem;
 }
 #page-hero .hero-logo {
-  width: clamp(140px, 25vw, 240px);
+  width: clamp(300px, 25vw, 240px);
   max-width: 100%;
   height: auto;
   margin: 1rem 0;
