@@ -402,6 +402,74 @@ h1, h2, h3, h4, h5, h6 {
 
 
 /*--------------------------------------------------------------
+# Page Hero Section (banner compacto para páginas interiores)
+--------------------------------------------------------------*/
+#page-hero {
+  width: 100%;
+  min-height: 50vh;
+  min-height: 50dvh;
+
+  background: var(--gray-bg);
+  position: relative;
+  display: flex;
+  padding: 0;
+}
+#page-hero .page-hero-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 110px 15px 2rem;
+}
+#page-hero .hero-logo {
+  width: clamp(140px, 25vw, 240px);
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+}
+#page-hero h1 {
+  margin: 0 0 10px 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+#page-hero h2 {
+  color: #444444;
+  margin-bottom: 0;
+  font-size: 20px;
+}
+
+@media (max-width: 768px) {
+  #page-hero h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  #page-hero h2 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  #page-hero h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+  #page-hero h2 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  #page-hero .hero-logo {
+    margin: 0.75rem 0;
+  }
+}
+
+
+/*--------------------------------------------------------------
 # Sections General
 --------------------------------------------------------------*/
 section {
