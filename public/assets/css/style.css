@@ -306,8 +306,7 @@ h1, h2, h3, h4, h5, h6 {
 #hero {
   width: 100%;
   height: 100vh;
-  background: url("../img/logo.jpg") center;
-  background-repeat: no-repeat;
+
   position: relative;
 }
 #hero:before {
@@ -372,8 +371,7 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 768px) {
   #hero {
-    background: url("../img/logo.50.jpg") center;
-    background-repeat: no-repeat;
+
 
   }
   #hero h3 {
@@ -591,45 +589,39 @@ section {
   border-bottom: 1px solid #f1eeef;
   margin-bottom: 20px;
   padding-bottom: 20px;
+  /* Keeps anchored questions visible below the fixed header */
+  scroll-margin-top: 100px;
+}
+/* Highlights the question reached through a direct link */
+.faq .faq-list li:target {
+  background: rgba(35, 100, 170, 0.07);
+  border-radius: var(--border-radius);
 }
 .faq .faq-list .question {
-  display: block;
-  position: relative;
-  font-family: var(--primary);
+  font-family: "Nunito", sans-serif;
   font-size: 18px;
   line-height: 24px;
   font-weight: 400;
-  padding-left: 25px;
-  cursor: pointer;
   color: var(--secondary);
-  transition: 0.3s;
-}
-.faq .faq-list i {
-  font-size: 16px;
-  position: absolute;
-  left: 0;
-  top: -2px;
 }
 .faq .faq-list p {
   margin-bottom: 0;
-  padding: 10px 0 0 25px;
+  padding-top: 10px;
 }
-.faq .faq-list .icon-show {
-  display: none;
-}
-.faq .faq-list .collapsed {
-  color: black;
-}
-.faq .faq-list .collapsed:hover {
+/* Direct-link icon: hidden until the question is hovered or focused */
+.faq .faq-anchor {
+  margin-left: 6px;
+  font-size: 16px;
   color: var(--primary);
+  opacity: 0;
+  transition: opacity 0.3s ease, color 0.3s ease;
 }
-.faq .faq-list .collapsed .icon-show {
-  display: inline-block;
-  transition: 0.6s;
+.faq .faq-list li:hover .faq-anchor,
+.faq .faq-anchor:focus-visible {
+  opacity: 1;
 }
-.faq .faq-list .collapsed .icon-close {
-  display: none;
-  transition: 0.6s;
+.faq .faq-anchor:hover {
+  color: var(--accent);
 }
 
 .faq .faq-details-list {
@@ -640,6 +632,7 @@ section {
 .faq .faq-details-list li {
   padding: 0;
   border: none;
+  margin-bottom: 8px;
 }
 
 @media (min-width: 1280px) {
