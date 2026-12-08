@@ -1,6 +1,6 @@
 # SPEC 03 — Página /supplements con tarjetas flip de productos
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 02 (PageLayout/PageHero, ya implementado)
 > **Date:** 2026-12-08
 > **Objective:** Construir la página /supplements con una rejilla de 6 tarjetas flip (cara inicial `*-full-front.jpg`, reverso `*-back.jpg` al hacer click/tap) y retirar del index la sección `#official-products` completa.
