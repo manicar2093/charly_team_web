@@ -473,10 +473,10 @@ h1, h2, h3, h4, h5, h6 {
 # Flip Cards (tarjetas flip de productos)
 --------------------------------------------------------------*/
 .flip-card {
-  /* botón sin estilo nativo; la frontal define la altura de la caja */
+  /* botón sin estilo nativo; la frontal define la altura de la caja.
+     Sin width/padding propios: como hijo directo de .row hereda el
+     ancho de .row-cols-* y los gutters de .row > * (Bootstrap). */
   display: block;
-  width: 100%;
-  padding: 0;
   border: 0;
   background: none;
   font: inherit;

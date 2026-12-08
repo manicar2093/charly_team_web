@@ -1,4 +1,37 @@
-Suplementos
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import FlipCard from "../components/FlipCard.astro";
 
+import { supplementProducts } from "../data/supplementProducts";
+---
 
+<PageLayout
+    title="Suplementos"
+    subtitle="Suplementos de la marca de la casa: ¡LifePro Supplements!"
+>
+    <section id="supplement-products" class="supplement-products">
+        <div class="container">
+            <p class="text-center">Haz click o tap en una tarjeta para ver su información.</p>
+            <div class="row row-cols-1 g-4">
+                {
+                    supplementProducts.map((product) => (
+                            <FlipCard
+                                    imgFrontSrc={product.imgFrontSrc}
+                                    imgBackSrc={product.imgBackSrc}
+                                    imgAlt={product.imgAlt}
+                            />
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</PageLayout>
 
+<script>
+    document.querySelectorAll<HTMLButtonElement>(".flip-card").forEach((card) => {
+        card.addEventListener("click", () => {
+            const flipped = card.classList.toggle("is-flipped");
+            card.setAttribute("aria-pressed", flipped ? "true" : "false");
+        });
+    });
+</script>
