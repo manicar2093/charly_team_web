@@ -28,11 +28,14 @@ export const services = [
 		title: "Suplementos",
 		icon: "bx bxs-capsule",
 		description: " ¡Venta de suplementos para la perdida de grasa y/o ganancia muscular de la marca de la casa: LifePro Supplements!",
-		buttonAnchor: "/supplements"
+		buttonAnchor: "/supplements",
+		buttonText: "Ver suplementos"
 	},
 	{
 		title: "Ropa deportiva",
 		icon: "bx bx-closet",
-		description: "¡Lleva nuestro escudo contigo y adquiere los productos oficiales del #CharlyTeam!"
+		description: "¡Lleva nuestro escudo contigo y adquiere los productos oficiales del #CharlyTeam!",
+		buttonAnchor: "/clothing",
+		buttonText: "Ver ropa deportiva"
 	},
 ];
