@@ -1,6 +1,6 @@
 # SPEC 06 — Menú: estado activo por página (highlight de la ruta actual)
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 02 (PageLayout, implementado), SPEC 04 (items del header y criterio "enlaces de página sin scrollto", implementado)
 > **Date:** 2026-12-08
 > **Objective:** Resaltar en el menú el enlace de la página actual (clase `active` + `aria-current="page"`, horneado en build con `Astro.url` base-aware) en las 4 rutas del sitio.

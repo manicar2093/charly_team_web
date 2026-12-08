@@ -1,3 +1,9 @@
+---
+// Ruta pública actual (base-aware): sin base → "" ; con --base (Pages) → "/<repo>"
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") || "/";
+---
+
 <!-- ======= Header ======= -->
 <header id="header" class="fixed-top">
   <div class="container d-flex align-items-center justify-content-between">
@@ -6,7 +12,11 @@
     <nav id="navbar" class="navbar">
       <ul>
         <li>
-          <a class="nav-link scrollto active" href="/#hero">
+          <a
+            class:list={["nav-link", "scrollto", { active: currentPath === "/" }]}
+            aria-current={currentPath === "/" ? "page" : undefined}
+            href="/#hero"
+          >
             Inicio
           </a>
         </li>
@@ -31,17 +41,29 @@
           </a>
         </li>
         <li>
-          <a class="nav-link" href="/suplementos">
+          <a
+            class:list={["nav-link", { active: currentPath === "/suplementos" }]}
+            aria-current={currentPath === "/suplementos" ? "page" : undefined}
+            href="/suplementos"
+          >
             Suplementos
           </a>
         </li>
         <li>
-          <a class="nav-link" href="/ropa">
+          <a
+            class:list={["nav-link", { active: currentPath === "/ropa" }]}
+            aria-current={currentPath === "/ropa" ? "page" : undefined}
+            href="/ropa"
+          >
             Ropa
           </a>
         </li>
         <li>
-          <a class="nav-link scrollto" href="/faq">
+          <a
+            class:list={["nav-link", { active: currentPath === "/faq" }]}
+            aria-current={currentPath === "/faq" ? "page" : undefined}
+            href="/faq"
+          >
             F.A.Q
           </a>
         </li>
