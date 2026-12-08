@@ -1,6 +1,6 @@
 # SPEC 02 — PageLayout para páginas interiores con banner compacto, aplicado a /faq
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01 (hero claro y contraste del header, ya implementado)
 > **Date:** 2026-12-08
 > **Objective:** Crear `src/layouts/PageLayout.astro` — chrome de página interior con un banner compacto estilo hero — y usarlo en `/faq`, que hoy renderiza sin `<head>`, estilos, header ni footer.
