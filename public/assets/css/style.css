@@ -531,6 +531,36 @@ h1, h2, h3, h4, h5, h6 {
 
 
 /*--------------------------------------------------------------
+# Official Clothes (catálogo de ropa con lightbox)
+--------------------------------------------------------------*/
+/* el <a> es hijo directo de .row: hereda el ancho de .row-cols-* y
+   los gutters de .row > * de Bootstrap (mismo patrón que .flip-card);
+   el overflow hidden recorta la img escalada en el hover */
+.official-clothes a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+/* fotos de origen mixto (retrato/paisaje): cover normaliza la
+   miniatura al 3:4 para que el grid quede parejo; el lightbox
+   siempre muestra la foto completa, el recorte es solo del thumb */
+.official-clothes a img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.official-clothes a:hover img {
+  transform: scale(1.03);
+}
+.official-clothes a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+
+/*--------------------------------------------------------------
 # Sections General
 --------------------------------------------------------------*/
 section {
