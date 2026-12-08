@@ -470,72 +470,11 @@ h1, h2, h3, h4, h5, h6 {
 
 
 /*--------------------------------------------------------------
-# Flip Cards (tarjetas flip de productos)
---------------------------------------------------------------*/
-.flip-card {
-  /* botón sin estilo nativo; la frontal define la altura de la caja.
-     Sin width/padding propios: como hijo directo de .row hereda el
-     ancho de .row-cols-* y los gutters de .row > * (Bootstrap). */
-  display: block;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: pointer;
-  perspective: 1200px;
-}
-.flip-card-inner {
-  position: relative;
-  width: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.6s;
-}
-.flip-card.is-flipped .flip-card-inner {
-  transform: rotateY(180deg);
-}
-.flip-card-front,
-.flip-card-back {
-  backface-visibility: hidden;
-  border-radius: var(--border-radius);
-}
-/* rotateY(0deg) explícito: evita el bug de Safari donde el reverso se
-   cuela por la frontal sin transform propio */
-.flip-card-front {
-  transform: rotateY(0deg);
-}
-.flip-card-front img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--border-radius);
-}
-.flip-card-back {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f6f4f4;
-  transform: rotateY(180deg);
-}
-/* el reverso es información nutrimental: contain para no recortar texto */
-.flip-card-back img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: var(--border-radius);
-}
-.flip-card:focus-visible {
-  outline: 3px solid var(--primary);
-  outline-offset: 3px;
-}
-
-
-/*--------------------------------------------------------------
 # Official Clothes (catálogo de ropa con lightbox)
 --------------------------------------------------------------*/
 /* el <a> es hijo directo de .row: hereda el ancho de .row-cols-* y
-   los gutters de .row > * de Bootstrap (mismo patrón que .flip-card);
-   el overflow hidden recorta la img escalada en el hover */
+   los gutters de .row > * de Bootstrap; el overflow hidden recorta
+   la img escalada en el hover */
 .official-clothes a {
   display: block;
   overflow: hidden;
