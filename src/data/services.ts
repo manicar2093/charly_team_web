@@ -35,7 +35,7 @@ export const services = [
 		title: "Ropa deportiva",
 		icon: "bx bx-closet",
 		description: "¡Lleva nuestro escudo contigo y adquiere los productos oficiales del #CharlyTeam!",
-		buttonAnchor: "/clothing",
+		buttonAnchor: "/ropa",
 		buttonText: "Ver ropa deportiva"
 	},
 ];

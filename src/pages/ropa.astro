@@ -1,0 +1,28 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+
+import { officialClothes } from "../data/officialClothes";
+---
+
+<PageLayout
+    title="Ropa"
+    subtitle="Ropa oficial de #CharlyTeam: entrena con el estilo del equipo"
+>
+    <section id="official-clothes" class="official-clothes">
+        <div class="container">
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-4">
+                {
+                    officialClothes.map((garment) => (
+                            <a
+                                    class="portfolio-lightbox"
+                                    data-gallery="official-clothes-gallery"
+                                    href={garment.imgSrc}
+                            >
+                                <img class="img-fluid" src={garment.imgSrc} alt={garment.imgAlt} />
+                            </a>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</PageLayout>
