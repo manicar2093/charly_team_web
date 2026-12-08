@@ -1,12 +1,17 @@
 export const services = [
 	{
-		title: "Asesoria presencial",
+		title: "Biotest",
 		icon: "bx bx-test-tube",
 		description: "¡Conoce las condiciones actuales de tu cuerpo mediante un estudio llamado Biotest!"
 	},
 	{
-		title: "Asesoría a distancia",
-		icon: "bx bx-file",
+		title: "Entrenamiento Personalizado",
+		icon: "bx bx-dumbbell",
+		description: "¡Deja que nuestros entrenadores te guíen a alcanzar tus objetivos!"
+	},
+	{
+		title: "Plan de Alimentación",
+		icon: "bx bx-food-menu",
 		description: "¡Qué y cuánto comer de acuerdo a tu objetivo y tus condiciones!"
 	},
 	{
@@ -15,13 +20,19 @@ export const services = [
 		description: "¡Manten tu cuerpo fuerte y sano mediante un programa de actividad física!"
 	},
 	{
+		title: "Servicio a distancia",
+		icon: "bx bxs-phone",
+		description: "¿Tienes dudas? ¡Contactanos por redes sociales y te ayudaremos!"
+	},
+	{
 		title: "Suplementos",
 		icon: "bx bxs-capsule",
-		description: " ¡Venta de suplementos para la perdida de grasa y/o ganancia muscular de las mejores marcas!"
+		description: " ¡Venta de suplementos para la perdida de grasa y/o ganancia muscular de la marca de la casa: LifePro Supplements!",
+		buttonAnchor: "/supplements"
 	},
 	{
 		title: "Ropa deportiva",
 		icon: "bx bx-closet",
-		description: "¡Lleva nuestro escudo contigo! y obten nuestros productos oficiales del #CharlyTeam"
+		description: "¡Lleva nuestro escudo contigo y adquiere los productos oficiales del #CharlyTeam!"
 	},
 ];
