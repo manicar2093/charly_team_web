@@ -83,13 +83,14 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: uppercase;
 }
 #header .logo a {
-  color: #fff;
+  color: var(--black);
 }
 #header .logo img {
   max-height: 40px;
 }
 #header.header-scrolled, #header.header-inner-pages {
-  background: rgba(0, 0, 0, 0.9);
+  background: var(--gray-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   padding: 12px 0;
 }
 
@@ -121,7 +122,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: space-between;
   font-family: "Poppins", sans-serif;
-  color: #fff;
+  color: var(--black);
   font-size: 15px;
   padding: 0 4px;
   white-space: nowrap;
@@ -151,7 +152,7 @@ h1, h2, h3, h4, h5, h6 {
   transform: scaleX(1);
 }
 .navbar a:hover, .navbar .active, .navbar .active:focus, .navbar li:hover > a {
-  color: #fff;
+  color: var(--primary);
 }
 .navbar .dropdown ul {
   display: block;
@@ -211,7 +212,7 @@ h1, h2, h3, h4, h5, h6 {
 * Mobile Navigation
 */
 .mobile-nav-toggle {
-  color: #fff;
+  color: var(--black);
   font-size: 28px;
   cursor: pointer;
   display: none;
