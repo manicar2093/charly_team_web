@@ -1,6 +1,6 @@
 # SPEC 01 — Hero con logo transparente, fondo claro y diseño responsive
 
-> **Status:** Aprovado
+> **Status:** Aprobado
 > **Depends on:** —
 > **Date:** 2026-12-07
 > **Objective:** Rediseñar el hero para mostrar el logo transparente (`logo_transparente.png`) sobre un fondo blanco contrastante, con layout adaptativo en móvil, tablet y desktop.
