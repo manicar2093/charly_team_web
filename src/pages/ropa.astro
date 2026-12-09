@@ -2,6 +2,7 @@
 import PageLayout from "../layouts/PageLayout.astro";
 
 import { officialClothes } from "../data/officialClothes";
+import { assetPath } from "../utils/assetPath";
 ---
 
 <PageLayout
@@ -16,9 +17,9 @@ import { officialClothes } from "../data/officialClothes";
                             <a
                                     class="portfolio-lightbox"
                                     data-gallery="official-clothes-gallery"
-                                    href={garment.imgSrc}
+                                    href={assetPath(garment.imgSrc)}
                             >
-                                <img class="img-fluid" src={garment.imgSrc} alt={garment.imgAlt} />
+                                <img class="img-fluid" src={assetPath(garment.imgSrc)} alt={garment.imgAlt} />
                             </a>
                     ))
                 }

@@ -7,6 +7,7 @@ import {services} from "../data/services";
 import {successStoriesSliceItems} from "../data/successStoriesImages";
 import {celebritySlidirImages} from "../data/celebritySliderImages";
 import GridPhotos from "../components/GridPhotos.astro";
+import { assetPath } from "../utils/assetPath";
 ---
 
 <Layout>
@@ -24,7 +25,7 @@ import GridPhotos from "../components/GridPhotos.astro";
                             <div class="col d-flex align-items-stretch justify-content-center">
                                 <div class="member">
                                     <div class="member-img">
-                                        <img src={item.imgSrc} class="img-fluid" alt={item.imgAlt}/>
+                                        <img src={assetPath(item.imgSrc)} class="img-fluid" alt={item.imgAlt}/>
                                     </div>
                                     {item.memberInfo && (
                                             <div class="member-info">
@@ -53,7 +54,7 @@ import GridPhotos from "../components/GridPhotos.astro";
             <div class="row content">
                 <div class="col-lg-6">
                     <div class="member-img">
-                        <img src="assets/img/coach/coach_10.jpg" class="img-fluid" alt="embassador"/>
+                        <img src={assetPath("assets/img/coach/coach_10.jpg")} class="img-fluid" alt="embassador"/>
                     </div>
                 </div>
                 <div class="col-lg-6 pt-4 pt-lg-0 flex-p">

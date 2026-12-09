@@ -1,4 +1,6 @@
 ---
+import { assetPath } from "../utils/assetPath";
+
 interface SliceItem {
   imgSrc: string;
   imgAlt: string;
@@ -20,7 +22,7 @@ const { items, sliceName } = Astro.props;
           <div class="d-flex align-items-stretch justify-content-center">
             <div class="member">
               <div class="member-img">
-                <img src={item.imgSrc} class="img-fluid" alt={item.imgAlt} />
+                <img src={assetPath(item.imgSrc)} class="img-fluid" alt={item.imgAlt} />
               </div>
               {item.memberInfo && (
                   <div class="member-info">

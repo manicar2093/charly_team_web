@@ -2,6 +2,7 @@
 import PageLayout from "../layouts/PageLayout.astro";
 
 import { supplementProducts } from "../data/supplementProducts";
+import { assetPath } from "../utils/assetPath";
 ---
 
 <PageLayout
@@ -17,9 +18,9 @@ import { supplementProducts } from "../data/supplementProducts";
                                     class="portfolio-lightbox"
                                     data-gallery="supplement-products-gallery"
                                     title={product.title}
-                                    href={product.imgBackSrc}
+                                    href={assetPath(product.imgBackSrc)}
                             >
-                                    <img class="img-fluid" src={product.imgFrontSrc} alt={product.imgAlt} />
+                                    <img class="img-fluid" src={assetPath(product.imgFrontSrc)} alt={product.imgAlt} />
                                     <span class="supplement-products-hint">
                                             <i class="bi bi-zoom-in"></i> Ver información
                                     </span>

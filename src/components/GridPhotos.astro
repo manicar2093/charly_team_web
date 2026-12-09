@@ -1,4 +1,5 @@
 ---
+import { assetPath } from "../utils/assetPath";
 import type {SliceItem} from "../data/celebritySliderImages";
 
 interface Props {
@@ -13,7 +14,7 @@ const { items, gridName } = Astro.props;
     {
         items.map((item, index) => (
             <div class="gallery-image" data-image-gallery-dialog-id=`${index}`>
-                <img src={item.imgSrc} class="img-fluid" alt={item.imgAlt} />
+                <img src={assetPath(item.imgSrc)} class="img-fluid" alt={item.imgAlt} />
             </div>
         ))
     }
