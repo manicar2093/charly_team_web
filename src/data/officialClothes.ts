@@ -60,20 +60,8 @@ export const officialClothes = [
         imgAlt: "charly_team_ropa_oficial_15",
     },
     {
-        imgSrc: "assets/img/official_clothes/official_clothes_16.jpg",
-        imgAlt: "charly_team_ropa_oficial_16",
-    },
-    {
-        imgSrc: "assets/img/official_clothes/official_clothes_17.jpg",
-        imgAlt: "charly_team_ropa_oficial_17",
-    },
-    {
         imgSrc: "assets/img/official_clothes/official_clothes_18.jpg",
         imgAlt: "charly_team_ropa_oficial_18",
-    },
-    {
-        imgSrc: "assets/img/official_clothes/official_clothes_19.jpg",
-        imgAlt: "charly_team_ropa_oficial_19",
     },
     {
         imgSrc: "assets/img/official_clothes/official_clothes_20.jpg",
