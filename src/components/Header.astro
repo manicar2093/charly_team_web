@@ -16,7 +16,7 @@ const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") 
           <a
             class:list={["nav-link", "scrollto", { active: currentPath === "/" }]}
             aria-current={currentPath === "/" ? "page" : undefined}
-            href={`${basePath}/#hero`}
+            href={`${basePath}/`}
           >
             Inicio
           </a>
