@@ -1,26 +1,77 @@
- <!-- ======= Header ======= -->
- <header id="header" class="fixed-top">
-    <div class="container d-flex align-items-center justify-content-between">
-      <h1 class="logo"></h1>
+---
+// Ruta pública actual (base-aware): sin base → "" ; con --base (Pages) → "/<repo>".
+// Prefija los href de navegación para que funcionen en S3 (raíz) y GitHub Pages (subcarpeta).
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") || "/";
+---
 
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-          <li>
-            <a class="nav-link scrollto" href="#success-stories"
-              >Historias de éxito</a>
-          </li>
-          <li><a class="nav-link scrollto" href="#services">Servicios</a></li>
-          <li><a class="nav-link scrollto" href="#about">Nosotros</a></li>
-          <li><a class="nav-link scrollto" href="#official-products">
-            Productos oficiales
-          </a></li>
-          <li>
-            <a class="nav-link scrollto" href="#celebrity-gallery">Somos un equipo</a>
-          </li>
-          <li><a class="nav-link scrollto" href="#faq">F.A.Q</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-    </div>
-  </header><!-- End Header -->
+<!-- ======= Header ======= -->
+<header id="header" class="fixed-top">
+  <div class="container d-flex align-items-center justify-content-between">
+    <h1 class="logo"></h1>
+
+    <nav id="navbar" class="navbar">
+      <ul>
+        <li>
+          <a
+            class:list={["nav-link", "scrollto", { active: currentPath === "/" }]}
+            aria-current={currentPath === "/" ? "page" : undefined}
+            href={`${basePath}/`}
+          >
+            Inicio
+          </a>
+        </li>
+        <li>
+          <a class="nav-link scrollto" href={`${basePath}/#success-stories`}>
+            Historias de éxito
+          </a>
+        </li>
+        <li>
+          <a class="nav-link scrollto" href={`${basePath}/#about`}>
+            Nosotros
+          </a>
+        </li>
+        <li>
+          <a class="nav-link scrollto" href={`${basePath}/#services`}>
+            Servicios
+          </a>
+        </li>
+        <li>
+          <a class="nav-link scrollto" href={`${basePath}/#celebrity-gallery`}>
+            Somos un equipo
+          </a>
+        </li>
+        <li>
+          <a
+            class:list={["nav-link", { active: currentPath === "/suplementos" }]}
+            aria-current={currentPath === "/suplementos" ? "page" : undefined}
+            href={`${basePath}/suplementos`}
+          >
+            Suplementos
+          </a>
+        </li>
+        <li>
+          <a
+            class:list={["nav-link", { active: currentPath === "/ropa" }]}
+            aria-current={currentPath === "/ropa" ? "page" : undefined}
+            href={`${basePath}/ropa`}
+          >
+            Ropa
+          </a>
+        </li>
+        <li>
+          <a
+            class:list={["nav-link", { active: currentPath === "/faq" }]}
+            aria-current={currentPath === "/faq" ? "page" : undefined}
+            href={`${basePath}/faq`}
+          >
+            F.A.Q
+          </a>
+        </li>
+      </ul>
+      <i class="bi bi-list mobile-nav-toggle"></i>
+    </nav>
+    <!-- .navbar -->
+  </div>
+</header>
+<!-- End Header -->

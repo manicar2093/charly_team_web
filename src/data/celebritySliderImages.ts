@@ -21,16 +21,6 @@ export const celebritySlidirImages = [
         memberInfo: "La Vaquerita (Luchadora Profesional del CMLL)"
     },
     {
-        imgSrc: "assets/img/celebrities/celebrity_4.jpg",
-        imgAlt: "",
-        memberInfo: "Paul King (Fundador de Barras Praderas)"
-    },
-    {
-        imgSrc: "assets/img/celebrities/celebrity_5.jpg",
-        imgAlt: "",
-        memberInfo: "Leonardo Riaño (Cronista deportivo de Televisa Deportes)"
-    },
-    {
         imgSrc: "assets/img/celebrities/celebrity_6.jpg",
         imgAlt: "",
         memberInfo: "Rey Bucanero (Luchador profesional)"
@@ -49,11 +39,6 @@ export const celebritySlidirImages = [
         imgSrc: "assets/img/celebrities/celebrity_9.jpg",
         imgAlt: "",
         memberInfo: "Mago Yambo (Creador de mágia)"
-    },
-    {
-        imgSrc: "assets/img/celebrities/celebrity_10.jpg",
-        imgAlt: "",
-        memberInfo: "Romel Pacheco (Clavadista y medallista olímpico)"
     },
     {
         imgSrc: "assets/img/celebrities/celebrity_11.jpg",

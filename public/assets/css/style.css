@@ -83,13 +83,14 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: uppercase;
 }
 #header .logo a {
-  color: #fff;
+  color: var(--black);
 }
 #header .logo img {
   max-height: 40px;
 }
 #header.header-scrolled, #header.header-inner-pages {
-  background: rgba(0, 0, 0, 0.9);
+  background: var(--gray-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   padding: 12px 0;
 }
 
@@ -121,7 +122,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: space-between;
   font-family: "Poppins", sans-serif;
-  color: #fff;
+  color: var(--black);
   font-size: 15px;
   padding: 0 4px;
   white-space: nowrap;
@@ -151,7 +152,7 @@ h1, h2, h3, h4, h5, h6 {
   transform: scaleX(1);
 }
 .navbar a:hover, .navbar .active, .navbar .active:focus, .navbar li:hover > a {
-  color: #fff;
+  color: var(--primary);
 }
 .navbar .dropdown ul {
   display: block;
@@ -211,7 +212,7 @@ h1, h2, h3, h4, h5, h6 {
 * Mobile Navigation
 */
 .mobile-nav-toggle {
-  color: #fff;
+  color: var(--black);
   font-size: 28px;
   cursor: pointer;
   display: none;
@@ -305,32 +306,27 @@ h1, h2, h3, h4, h5, h6 {
 --------------------------------------------------------------*/
 #hero {
   width: 100%;
-  height: 100vh;
-  background: url("../img/logo.jpg") center;
-  background-repeat: no-repeat;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: var(--gray-bg);
   position: relative;
-}
-#hero:before {
-  content: "";
-  background: rgba(0, 0, 0, 0.6);
-  position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
+  display: flex;
 }
 #hero .hero-container {
-  position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   text-align: center;
-  padding: 0 15px;
+  padding: 10px 15px 0;
+}
+#hero .hero-logo {
+  width: clamp(300px, 40vw, 400px);
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
 }
 #hero h3 {
   background: rgba(255, 255, 255, 0.1);
@@ -346,10 +342,10 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 56px;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--black);
 }
 #hero h2 {
-  color: #eee;
+  color: #444444;
   margin-bottom: 40px;
   font-size: 24px;
 }
@@ -372,13 +368,24 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 768px) {
   #hero {
-    background: url("../img/logo.50.jpg") center;
-    background-repeat: no-repeat;
+
 
   }
   #hero h3 {
     font-size: 22px;
   }
+  #hero h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  #hero h2 {
+    font-size: 20px;
+    line-height: 24px;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 576px) {
   #hero h1 {
     font-size: 28px;
     line-height: 36px;
@@ -386,8 +393,158 @@ h1, h2, h3, h4, h5, h6 {
   #hero h2 {
     font-size: 18px;
     line-height: 24px;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
   }
+  #hero .hero-logo {
+    margin: 0.75rem 0;
+  }
+}
+
+
+/*--------------------------------------------------------------
+# Page Hero Section (banner compacto para páginas interiores)
+--------------------------------------------------------------*/
+#page-hero {
+  width: 100%;
+  min-height: 50vh;
+  min-height: 50dvh;
+
+  background: var(--gray-bg);
+  position: relative;
+  display: flex;
+  padding: 0;
+}
+#page-hero .page-hero-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 110px 15px 2rem;
+}
+#page-hero .hero-logo {
+  width: clamp(300px, 25vw, 240px);
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+}
+#page-hero h1 {
+  margin: 0 0 10px 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+#page-hero h2 {
+  color: #444444;
+  margin-bottom: 0;
+  font-size: 20px;
+}
+
+@media (max-width: 768px) {
+  #page-hero h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  #page-hero h2 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  #page-hero h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+  #page-hero h2 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  #page-hero .hero-logo {
+    margin: 0.75rem 0;
+  }
+}
+
+
+/*--------------------------------------------------------------
+# Official Clothes (catálogo de ropa con lightbox)
+--------------------------------------------------------------*/
+/* el <a> es hijo directo de .row: hereda el ancho de .row-cols-* y
+   los gutters de .row > * de Bootstrap; el overflow hidden recorta
+   la img escalada en el hover */
+.official-clothes a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+/* fotos de origen mixto (retrato/paisaje): cover normaliza la
+   miniatura al 3:4 para que el grid quede parejo; el lightbox
+   siempre muestra la foto completa, el recorte es solo del thumb */
+.official-clothes a img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.official-clothes a:hover img {
+  transform: scale(1.03);
+}
+.official-clothes a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+
+/*--------------------------------------------------------------
+# Supplement Products (catálogo de suplementos con lightbox)
+--------------------------------------------------------------*/
+/* el <a> es hijo directo de .row: hereda el ancho de .row-cols-* y
+   los gutters de .row > * de Bootstrap (mismo patrón que .official-clothes);
+   position relative ancla el overlay del hint; overflow hidden
+   contiene la img dentro del border-radius */
+.supplement-products a {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+/* frentes panorámicos de ratio mixto (~2:1 a ~3.1:1): altura natural,
+   sin recorte — la foto completa del producto es la miniatura; el
+   reverso (la información) lo muestra el lightbox, no la tarjeta */
+.supplement-products a img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* indicio persistente pegado al borde inferior: en táctil no hay hover,
+   así que existe siempre; fondo translúcido oscuro + icono/texto
+   blancos para contrastar sobre fotos claras u oscuras */
+.supplement-products .supplement-products-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 14px;
+}
+/* sutil intensificación al pasar el puntero (plus en táctil, donde no
+   existe hover) */
+.supplement-products a:hover .supplement-products-hint {
+  background: rgba(0, 0, 0, 0.7);
+}
+.supplement-products a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
 }
 
 
@@ -591,45 +748,39 @@ section {
   border-bottom: 1px solid #f1eeef;
   margin-bottom: 20px;
   padding-bottom: 20px;
+  /* Keeps anchored questions visible below the fixed header */
+  scroll-margin-top: 100px;
+}
+/* Highlights the question reached through a direct link */
+.faq .faq-list li:target {
+  background: rgba(35, 100, 170, 0.07);
+  border-radius: var(--border-radius);
 }
 .faq .faq-list .question {
-  display: block;
-  position: relative;
-  font-family: var(--primary);
+  font-family: "Nunito", sans-serif;
   font-size: 18px;
   line-height: 24px;
   font-weight: 400;
-  padding-left: 25px;
-  cursor: pointer;
   color: var(--secondary);
-  transition: 0.3s;
-}
-.faq .faq-list i {
-  font-size: 16px;
-  position: absolute;
-  left: 0;
-  top: -2px;
 }
 .faq .faq-list p {
   margin-bottom: 0;
-  padding: 10px 0 0 25px;
+  padding-top: 10px;
 }
-.faq .faq-list .icon-show {
-  display: none;
-}
-.faq .faq-list .collapsed {
-  color: black;
-}
-.faq .faq-list .collapsed:hover {
+/* Direct-link icon: hidden until the question is hovered or focused */
+.faq .faq-anchor {
+  margin-left: 6px;
+  font-size: 16px;
   color: var(--primary);
+  opacity: 0;
+  transition: opacity 0.3s ease, color 0.3s ease;
 }
-.faq .faq-list .collapsed .icon-show {
-  display: inline-block;
-  transition: 0.6s;
+.faq .faq-list li:hover .faq-anchor,
+.faq .faq-anchor:focus-visible {
+  opacity: 1;
 }
-.faq .faq-list .collapsed .icon-close {
-  display: none;
-  transition: 0.6s;
+.faq .faq-anchor:hover {
+  color: var(--accent);
 }
 
 .faq .faq-details-list {
@@ -640,6 +791,7 @@ section {
 .faq .faq-details-list li {
   padding: 0;
   border: none;
+  margin-bottom: 8px;
 }
 
 @media (min-width: 1280px) {

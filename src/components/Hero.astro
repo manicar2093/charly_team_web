@@ -1,13 +1,20 @@
+---
+import { assetPath } from "../utils/assetPath";
+---
+
 <!-- ======= Hero Section ======= -->
 <section id="hero">
-    <div class="hero-container">
-      <h3>Somos <strong>#CharlyTeam</strong></h3>
-      <h1>Conoce tu potencial y llega a lo más alto</h1>
-      <h2>
-        Acondicionamiento físico, Nutrición Deportiva y Estética Corporal
-      </h2>
-      <a href="#services" class="btn-get-started scrollto"
-        >Nuestros servicios</a
-      >
-    </div>
-  </section><!-- End Hero -->
+  <div class="hero-container">
+    <h1>Conoce tu potencial y llega a lo más alto</h1>
+    <img
+      class="hero-logo"
+      src={assetPath("assets/img/logo_transparente.png")}
+      alt="Logo #CharlyTeam"
+    />
+    <h2>Acondicionamiento físico, Nutrición Deportiva y Estética Corporal</h2>
+    <a href="#services" class="btn-get-started scrollto">
+      Nuestros Servicios
+    </a>
+  </div>
+</section>
+<!-- End Hero -->

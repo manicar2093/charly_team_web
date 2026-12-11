@@ -1,16 +1,13 @@
 ---
 import SectionTitle from "../components/SectionTitle.astro";
 import Service from "../components/Service.astro";
-import Slider from "../components/Slider.astro";
-import FAQ from "../components/FAQ.astro";
 import Layout from "../layouts/Layout.astro";
 
 import {services} from "../data/services";
 import {successStoriesSliceItems} from "../data/successStoriesImages";
 import {celebritySlidirImages} from "../data/celebritySliderImages";
-import {officialProducts} from "../data/officialProducts";
-import {officialClothes} from "../data/officialClothes";
 import GridPhotos from "../components/GridPhotos.astro";
+import { assetPath } from "../utils/assetPath";
 ---
 
 <Layout>
@@ -28,7 +25,7 @@ import GridPhotos from "../components/GridPhotos.astro";
                             <div class="col d-flex align-items-stretch justify-content-center">
                                 <div class="member">
                                     <div class="member-img">
-                                        <img src={item.imgSrc} class="img-fluid" alt={item.imgAlt}/>
+                                        <img src={assetPath(item.imgSrc)} class="img-fluid" alt={item.imgAlt}/>
                                     </div>
                                     {item.memberInfo && (
                                             <div class="member-info">
@@ -57,7 +54,7 @@ import GridPhotos from "../components/GridPhotos.astro";
             <div class="row content">
                 <div class="col-lg-6">
                     <div class="member-img">
-                        <img src="assets/img/coach/coach_10.jpg" class="img-fluid" alt="embassador"/>
+                        <img src={assetPath("assets/img/coach/coach_10.jpg")} class="img-fluid" alt="embassador"/>
                     </div>
                 </div>
                 <div class="col-lg-6 pt-4 pt-lg-0 flex-p">
@@ -79,10 +76,16 @@ import GridPhotos from "../components/GridPhotos.astro";
                     >la familia del #CharlyTeam</span
                     >.
                     </p>
-                    <p class="fw-bold w-100 mb-1">
-                        Entrenador y preparador físico para la salud
+                    <p class="mb-3 fw-lighter">
+                        <span class="fw-bold">Entrenador y preparador físico para la salud.</span>
+                        <span class="d-block">SEP/CONADE/RENADEP/ITPF</span>
+                        <span class="d-block">CedProf 14610</span>
                     </p>
-                    <p class="fw-bold">(CedProf 14610)</p>
+
+                    <p class="fw-lighter">
+                        <span class="fw-bold">Licenciado en P. En Cultura Física y Gestión Deportiva.</span>
+                        <span class="d-block">Matricula U99423023</span>
+                    </p>
                 </div>
             </div>
         </div>
@@ -91,10 +94,8 @@ import GridPhotos from "../components/GridPhotos.astro";
     <section id="services" class="services">
         <div class="container">
             <SectionTitle
-                    title="Servicios"
-                    subtitle="Iniciemos tu"
-                    onBlue="CAMBIO"
-                    paragraph="Todo lo necesario para lograr tu objetivo"
+                    title="Productos y Servicios"
+                    paragraph="En el #CharlyTeam tenemos todo lo necesario para lograr tu objetivo!"
             />
             <div class="row">
                 {
@@ -103,29 +104,11 @@ import GridPhotos from "../components/GridPhotos.astro";
                                     title={item.title}
                                     icon={item.icon}
                                     description={item.description}
+                                    buttonAnchor={item.buttonAnchor}
+                                    buttonText={item.buttonText}
                             />
                     ))
                 }
-            </div>
-        </div>
-    </section>
-
-    <section id="official-products" class="official-products">
-        <div class="container">
-            <SectionTitle
-                    title="Productos #CharlyTeam"
-                    subtitle="Nos expandemos para ofrecerte lo"
-                    onBlue="Mejor"
-                    paragraph="¡Los mejores suplementos, accesorios y ropa a tu alcance! ¡De venta en redes sociales!"
-            />
-
-            <div class="row">
-                <div class="col-12">
-                    <Slider items={officialProducts} sliceName="official-products"/>
-                </div>
-                <div class="col-12">
-                    <Slider items={officialClothes} sliceName="official-products"/>
-                </div>
             </div>
         </div>
     </section>
@@ -135,9 +118,10 @@ import GridPhotos from "../components/GridPhotos.astro";
             <div class="text-center">
                 <h3>Somos #CharlyTeam</h3>
                 <p class="fst-italic">
-                    Somos un equipo que nos gusta la actividad física, la buena
-                    alimentación y que no deja de luchar por alcanzar sus sueños. Podemos
-                    caernos pero también sabemos levantarnos y vivir con pasión día a día.
+                    Somos un equipo que nos gusta la actividad física,
+                    la buena alimentación que no deja de luchar por alcanzar
+                     sus sueños. Podemos caernos pero también sabemos levantarnos
+                     y vivir con pasión día a día.
                 </p>
             </div>
         </div>
@@ -146,21 +130,14 @@ import GridPhotos from "../components/GridPhotos.astro";
     <section id="celebrity-gallery" class="celebrity-gallery">
         <div class="container">
             <SectionTitle
-                    title="Somos un equipo"
-                    subtitle="Las celebridades que nos"
-                    onBlue="acompañan"
-                    paragraph="¡Siempre presentes!"
+                    title="Las celebridades "
+                    subtitle="que siempre han estado con nosotros"
+                    onBlue=""
+                    paragraph=""
             />
             <div class="row">
                 <GridPhotos items={celebritySlidirImages} gridName="celebrity-gallery"/>
             </div>
-        </div>
-    </section>
-
-    <section id="faq" class="faq">
-        <div class="container">
-            <SectionTitle title="F.A.Q" onBlue={null} subtitle="Preguntas Frecuentes" paragraph={null}/>
-            <FAQ/>
         </div>
     </section>
 
