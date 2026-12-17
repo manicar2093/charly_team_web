@@ -15,40 +15,14 @@ export interface Collaborator {
 
 export const collaborators: Collaborator[] = [
     {
-        name: "Carla Méndez",
-        role: "Entrenadora personal",
+        name: "Mariana Tuma",
+        role: "Psicóloga · Terapia en línea",
         description:
-            "¡Especialista en hipertrofia y pérdida de grasa! Acompaña a cada cliente con rutinas a medida y seguimiento semanal.",
-        imgSrc: "assets/img/success_stories/success_5.jpg",
-        imgAlt: "Carla Méndez",
+            "Espacio confidencial y profesional para acompañarte, entenderte y encontrar equilibrio. Te acompaño en: ansiedad y depresión, estrés y crisis personales, migración, autoestima e identidad, duelos y relaciones de pareja.",
+        imgSrc: "assets/img/colaboradores/colaborador_1.jpg",
+        imgAlt: "Mariana Tuma",
         socials: [
-            { icon: "bx bxl-instagram", network: "Instagram", url: "https://www.instagram.com/charlycamposoficial/" },
-            { icon: "bx bxl-tiktok", network: "TikTok", url: "https://vm.tiktok.com/ZML7yvA1C" },
-        ],
-    },
-    {
-        name: "Jorge Ramírez",
-        role: "Nutricionista deportivo",
-        description:
-            "¡Diseña planes de alimentación adaptados a tu objetivo y tus condiciones! Nada de dietas milagro, solo ciencia y constancia.",
-        imgSrc: "assets/img/success_stories/success_14.jpg",
-        imgAlt: "Jorge Ramírez",
-        socials: [
-            { icon: "bx bxl-instagram", network: "Instagram", url: "https://www.instagram.com/charlycamposoficial/" },
-            { icon: "bx bxl-facebook", network: "Facebook", url: "https://www.facebook.com/CharlyCamposOficial/" },
-        ],
-    },
-    {
-        name: "Lucía Fernández",
-        role: "Fisioterapeuta",
-        description:
-            "¡Recuperación y prevención de lesiones para que entrenes sin miedo! Trabaja la movilidad y la técnica de cada movimiento.",
-        imgSrc: "assets/img/coach/coach_5.jpg",
-        imgAlt: "Lucía Fernández",
-        socials: [
-            { icon: "bx bxl-instagram", network: "Instagram", url: "https://www.instagram.com/charlycamposoficial/" },
-            { icon: "bx bxl-twitter", network: "Twitter", url: "https://mobile.twitter.com/charlycamposj" },
-            { icon: "bx bxl-youtube", network: "YouTube", url: "https://www.youtube.com/channel/UCW8l7V1gzNoT_rpjzUDEGIw/featured" },
+            { icon: "bx bxl-instagram", network: "Instagram", url: "https://www.instagram.com/marianatuma.psicologa" },
         ],
     },
 ];
