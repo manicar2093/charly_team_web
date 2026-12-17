@@ -549,6 +549,23 @@ h1, h2, h3, h4, h5, h6 {
 
 
 /*--------------------------------------------------------------
+# Collaborators (equipo de /colaboradores)
+--------------------------------------------------------------*/
+/* esta copia del CSS no define .member-img; la barra .social del
+   patrón Team es position: absolute y necesita un ancestro
+   posicionado como ancla — sin esta regla se desancla de la imagen */
+.collaborators .member .member-img {
+  position: relative;
+}
+/* redes siempre visibles: en táctil no existe hover, así que la
+   barra existe siempre (misma lección que .supplement-products-hint);
+   especificidad (0,3,0) gana a la base .member .social sin tocarla */
+.collaborators .member .social {
+  opacity: 1;
+}
+
+
+/*--------------------------------------------------------------
 # Sections General
 --------------------------------------------------------------*/
 section {
