@@ -21,10 +21,10 @@ La sección "Historias de éxito" del index también usa `.member` (sin `.social
 - `src/data/collaborators.ts` (nuevo): interfaz + 3 entradas de ejemplo con fotos placeholder (ver Data model).
 - `public/assets/img/colaboradores/` (nuevo): 3 imágenes placeholder copiadas de carpetas existentes del sitio (p.ej. `assets/img/success_stories/success_5.jpg`, `success_14.jpg` y `assets/img/coach/coach_5.jpg` renombradas a `colaborador_1..3.jpg`).
 - `public/assets/css/style.css`: bloque nuevo `.collaborators` — `position: relative` en `.member-img` (ancla de la barra social, ver Por qué) y `.social` con `opacity: 1` (siempre visible). Las reglas base `.member`/`.member .social` del template no se tocan.
-- `src/pages/colaboradores.astro` (nuevo): `PageLayout` (título "Colaboradores", subtítulo proponible "Las personas que hacen posible el #CharlyTeam"; `headTitle` default → "Colaboradores | #CharlyTeam") con un `<section id="collaborators" class="team collaborators">` y grid `row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4`; mapping inline del dato (convención de `/ropa` y `/suplementos`, sin componente nuevo).
-- `src/data/services.ts`: octava entrada — `title: "Colaboradores"`, `icon: "bx bxs-group"`, descripción proponible, `buttonAnchor: "/colaboradores"`, `buttonText: "Ver colaboradores"`.
+- `src/pages/colaboradores.astro` (nuevo): `PageLayout` (título "Recomendados", subtítulo "Aliados recomendados"; `headTitle` default → "Recomendados | #CharlyTeam") con un `<section id="collaborators" class="team collaborators">` y grid `row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4`; mapping inline del dato (convención de `/ropa` y `/suplementos`, sin componente nuevo).
+- `src/data/services.ts`: octava entrada — `title: "Recomendados"`, `icon: "bx bxs-group"`, descripción proponible, `buttonAnchor: "/colaboradores"`, `buttonText: "Ver recomendados"`.
 - `src/components/Service.astro`: botón base-aware — `href={`${basePath}${buttonAnchor}`}` con `basePath` derivado como en `Header.astro`. Corrige además los 2 botones existentes; sin `--base` el HTML es idéntico al de hoy.
-- `src/components/Header.astro`: item "Colaboradores" en el menú (entre "Ropa" y "F.A.Q") con estado activo según el patrón de SPEC 06. Añadido por decisión del usuario al cierre de la implementación (revertida la exclusión original); "Inicio" se mantiene y el menú queda con 9 items.
+- `src/components/Header.astro`: item "Recomendados" en el menú (entre "Ropa" y "F.A.Q") con estado activo según el patrón de SPEC 06. Añadido por decisión del usuario al cierre de la implementación (revertida la exclusión original); "Inicio" se mantiene y el menú queda con 9 items.
 
 **Out of scope (for future specs):**
 
