@@ -1,7 +1,7 @@
 ---
-// Ruta pública actual (base-aware): sin base → "" ; con --base (Pages) → "/<repo>".
-// Prefija los href de navegación para que funcionen en S3 (raíz) y GitHub Pages (subcarpeta).
-const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+import { basePath } from "../utils/basePath";
+
+// Ruta pública actual sin el prefijo base ni el slash final: "/faq", "/ropa"… ; en la portada → "/".
 const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") || "/";
 ---
 
