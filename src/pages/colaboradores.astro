@@ -1,0 +1,50 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+
+import { collaborators } from "../data/collaborators";
+import { assetPath } from "../utils/assetPath";
+---
+
+<PageLayout
+    title="Colaboradores"
+    subtitle="Las personas que hacen posible el #CharlyTeam"
+>
+    <section id="collaborators" class="team collaborators">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                {
+                    collaborators.map((collaborator) => (
+                            <div class="col">
+                                <div class="member">
+                                    <div class="member-img">
+                                        <img
+                                                src={assetPath(collaborator.imgSrc)}
+                                                class="img-fluid"
+                                                alt={collaborator.imgAlt}
+                                        />
+                                        <div class="social">
+                                            {collaborator.socials.map((social) => (
+                                                    <a
+                                                            href={social.url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            aria-label={`${collaborator.name} en ${social.network}`}
+                                                    >
+                                                        <i class={social.icon}></i>
+                                                    </a>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div class="member-info">
+                                        <h4>{collaborator.name}</h4>
+                                        <span>{collaborator.role}</span>
+                                        <p>{collaborator.description}</p>
+                                    </div>
+                                </div>
+                            </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</PageLayout>
