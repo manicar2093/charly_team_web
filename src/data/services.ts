@@ -38,4 +38,11 @@ export const services = [
 		buttonAnchor: "/ropa",
 		buttonText: "Ver ropa deportiva"
 	},
+	{
+		title: "Colaboradores",
+		icon: "bx bxs-group",
+		description: "¡Conoce al equipo de profesionales que hace posible el #CharlyTeam!",
+		buttonAnchor: "/colaboradores",
+		buttonText: "Ver colaboradores"
+	},
 ];

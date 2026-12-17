@@ -62,6 +62,15 @@ const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") 
         </li>
         <li>
           <a
+            class:list={["nav-link", { active: currentPath === "/colaboradores" }]}
+            aria-current={currentPath === "/colaboradores" ? "page" : undefined}
+            href={assetPath("/colaboradores")}
+          >
+            Colaboradores
+          </a>
+        </li>
+        <li>
+          <a
             class:list={["nav-link", { active: currentPath === "/faq" }]}
             aria-current={currentPath === "/faq" ? "page" : undefined}
             href={assetPath("/faq")}

@@ -24,10 +24,10 @@ La sección "Historias de éxito" del index también usa `.member` (sin `.social
 - `src/pages/colaboradores.astro` (nuevo): `PageLayout` (título "Colaboradores", subtítulo proponible "Las personas que hacen posible el #CharlyTeam"; `headTitle` default → "Colaboradores | #CharlyTeam") con un `<section id="collaborators" class="team collaborators">` y grid `row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4`; mapping inline del dato (convención de `/ropa` y `/suplementos`, sin componente nuevo).
 - `src/data/services.ts`: octava entrada — `title: "Colaboradores"`, `icon: "bx bxs-group"`, descripción proponible, `buttonAnchor: "/colaboradores"`, `buttonText: "Ver colaboradores"`.
 - `src/components/Service.astro`: botón base-aware — `href={`${basePath}${buttonAnchor}`}` con `basePath` derivado como en `Header.astro`. Corrige además los 2 botones existentes; sin `--base` el HTML es idéntico al de hoy.
+- `src/components/Header.astro`: item "Colaboradores" en el menú (entre "Ropa" y "F.A.Q") con estado activo según el patrón de SPEC 06. Añadido por decisión del usuario al cierre de la implementación (revertida la exclusión original); "Inicio" se mantiene y el menú queda con 9 items.
 
 **Out of scope (for future specs):**
 
-- Item "Colaboradores" en el menú del header (decisión: solo tarjeta; SPEC 06 queda intacto).
 - Datos reales de colaboradores: nombres, fotos, bios y redes se reemplazan después en `src/data/collaborators.ts` sin tocar código (no requiere spec).
 - Página de detalle o lightbox por colaborador.
 - Cambios en `/`, `/faq`, `/ropa` y `/suplementos` más allá del href base-aware de los 2 botones existentes.
@@ -113,14 +113,14 @@ Cada paso es commiteable por sí solo y deja el sitio funcional.
 - [ ] La barra de iconos sociales es visible sin hover en desktop y en un viewport móvil emulado.
 - [ ] Cada icono social abre su URL en pestaña nueva (`target="_blank"` + `rel="noopener noreferrer"`) y tiene `aria-label` descriptivo ("{nombre} en {red}").
 - [ ] El grid muestra 1 columna en móvil, 2 en tablet y 3 en desktop.
-- [ ] En `/colaboradores` ningún item del menú queda activo (decisión: sin item de menú).
+- [ ] En `/colaboradores` el item "Colaboradores" del menú queda activo (`active` + `aria-current="page"`), patrón de SPEC 06; en las demás páginas no queda activo.
 - [ ] Las reglas base `.member` / `.member .social` de `style.css` no se modifican (solo existe el bloque nuevo `.collaborators`).
 - [ ] `npx astro build --base /repo-test` produce `dist/colaboradores/index.html` y los 3 botones de `dist/index.html` llevan el prefijo `/repo-test/...`.
 - [ ] `/faq`, `/ropa` y `/suplementos` no cambian en contenido ni comportamiento.
 
 ## Decisions
 
-- **Sí:** solo tarjeta en Servicios, sin item de menú — decisión del usuario: el menú ya tiene 8 items y la página se alcanza desde la card (patrón Suplementos/Ropa). Consecuencia asumida: en `/colaboradores` ningún item resalta.
+- **Sí:** tarjeta en Servicios + item de menú — decisión inicial: solo tarjeta (el menú ya tenía 8 items y la página se alcanza desde la card, patrón Suplementos/Ropa); revertida al cierre por decisión del usuario: se añade "Colaboradores" entre "Ropa" y "F.A.Q" con estado activo del patrón SPEC 06. "Inicio" se mantiene; el menú queda con 9 items.
 - **Sí:** patrón Team del template (`.member`) — decisión del usuario: CSS ya presente; card con imagen/nombre/rol/descripción + barra social; grid responsive.
 - **Sí:** redes siempre visibles — decisión del usuario; en táctil no existe hover (misma lección que SPEC 05 rechazó el indicio solo-hover); se resuelve con `opacity: 1` scoped, sin tocar la regla base.
 - **Sí:** rol visible bajo el nombre — decisión del usuario; el patrón trae el `span` y da contexto sin costo.
@@ -130,7 +130,6 @@ Cada paso es commiteable por sí solo y deja el sitio funcional.
 - **Sí:** bloque scoped `.collaborators` en vez de editar reglas base — criterio de SPEC 04/05 (bloques por página); incluye la regla `.member-img` que falta en esta copia del CSS y que ancla la barra social.
 - **Sí:** placeholders copiados de fotos existentes del sitio — la página se ve realista desde el paso 1 y el usuario las reemplaza con las reales.
 - **Sí:** `aria-label` y `rel="noopener noreferrer"` en enlaces de solo-icono — accesibilidad y seguridad baratas; precedente SPEC 06 (`aria-current`).
-- **No:** item de menú — descartado (decisión del usuario, ver arriba).
 - **No:** componente nuevo (`Collaborator.astro`) — descartado: mapping inline en la página, convención de `/ropa` y `/suplementos`.
 - **No:** lightbox o página de detalle por colaborador — no pedido; spec propio si llega.
 - **No:** SEO/meta, WebP/lazy, limpieza de `main.js` — fuera por convención de specs anteriores.
@@ -142,12 +141,10 @@ Cada paso es commiteable por sí solo y deja el sitio funcional.
 | `.member-img` sin `position: relative` en esta copia del CSS: la barra social absoluta quedaría desanclada de la imagen | Regla scoped obligatoria en el paso 2; verificación visual en el paso 3 |
 | Un build verde no valida assets de `public/` ni el DOM renderizado | Preview manual obligatorio en `/` y `/colaboradores`, desktop y móvil (riesgo heredado de SPEC 04/05/06) |
 | Las entradas de ejemplo usan fotos de otras secciones del sitio | Marcadas como placeholder; se reemplazan junto con los datos reales |
-| `/colaboradores` sin item de menú activo puede parecer un bug | Decisión documentada; si cambia de opinión, un spec chico añade el item con el patrón de SPEC 06 |
 | Fotos reales con ratios distintos entre colaboradores | `img-fluid` a ratio natural; alturas desiguales aceptadas (mismo criterio visual del resto del sitio) |
 
 ## What is **not** in this spec
 
-- Item "Colaboradores" en el menú del header (y cualquier cambio a `Header.astro`/SPEC 06).
 - Datos reales de colaboradores (nombres, fotos, bios, redes).
 - Página de detalle o lightbox por colaborador.
 - Cambios en `/`, `/faq`, `/ropa`, `/suplementos` más allá del href base-aware de los 2 botones existentes.
