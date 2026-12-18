@@ -6,7 +6,7 @@ import { assetPath } from "../utils/assetPath";
 <section id="hero">
     <div class="hero-container">
         <h1>Conoce tu potencial y llega a lo más alto</h1>
-        <div class="row">
+        <div class="row gy-4">
             <div class="col-12 col-md-6">
                 <img
                     class="hero-logo"
@@ -18,29 +18,32 @@ import { assetPath } from "../utils/assetPath";
                 </h2>
             </div>
 
-            <div class="col-12 col-md-6 d-flex flex-column align-items-start justify-content-around">
-                <div class="text-start">
-                    <h3 class="pl-0">¿Comenzmos tu transformación? Conoce nuestros</h3>
+            <div class="col-12 col-md-6 hero-cta-col">
+                <div class="hero-cta-card">
+                    <div class="hero-cta-icon">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h3>¿Comenzamos tu transformación?</h3>
+                    <p>Conoce nuestros servicios y encuentra el plan ideal para ti.</p>
                     <a href="#services" class="btn-get-started scrollto">
-                        Servicios
+                        Ver servicios
                     </a>
                 </div>
-                <div class="text-start">
-                    <h3>
-                        ¿Necesitas otro servicio para tu progreso? Conoce nuestros
-                    </h3>
+
+                <div class="hero-cta-card">
+                    <div class="hero-cta-icon">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+                    <h3>¿Necesitas algo más para tu progreso?</h3>
+                    <p>Explora nuestros recomendados, elegidos personalmente por Charly.</p>
                     <a
                         href={assetPath("/recomendados")}
-                        class="btn-get-started scrollto"
+                        class="btn-get-started"
                     >
-                        Recomendados
+                        Ver recomendados
                     </a>
                 </div>
             </div>
-        </div>
-
-        <div class="row border-top border-primary pt-4">
-
         </div>
     </div>
 </section>
