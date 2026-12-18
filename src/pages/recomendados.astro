@@ -1,0 +1,50 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+
+import { recommended } from "../data/recommended";
+import { assetPath } from "../utils/assetPath";
+---
+
+<PageLayout
+    title="Recomendados"
+    subtitle="Profesionales que recomendamos para acompañarte"
+>
+    <section id="recomendados" class="team recomendados">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                {
+                    recommended.map((person) => (
+                            <div class="col">
+                                <div class="member">
+                                    <div class="member-img">
+                                        <img
+                                                src={assetPath(person.imgSrc)}
+                                                class="img-fluid"
+                                                alt={person.imgAlt}
+                                        />
+                                        <div class="social">
+                                            {person.socials.map((social) => (
+                                                    <a
+                                                            href={social.url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            aria-label={`${person.name} en ${social.network}`}
+                                                    >
+                                                        <i class={social.icon}></i>
+                                                    </a>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div class="member-info">
+                                        <h4>{person.name}</h4>
+                                        <span>{person.role}</span>
+                                        <p>{person.description}</p>
+                                    </div>
+                                </div>
+                            </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</PageLayout>

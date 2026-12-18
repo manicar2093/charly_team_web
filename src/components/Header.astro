@@ -1,7 +1,8 @@
 ---
-// Ruta pública actual (base-aware): sin base → "" ; con --base (Pages) → "/<repo>".
-// Prefija los href de navegación para que funcionen en S3 (raíz) y GitHub Pages (subcarpeta).
-const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+import { assetPath } from "../utils/assetPath";
+import { basePath } from "../utils/basePath";
+
+// Ruta pública actual sin el prefijo base ni el slash final: "/faq", "/ropa"… ; en la portada → "/".
 const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") || "/";
 ---
 
@@ -16,28 +17,28 @@ const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") 
           <a
             class:list={["nav-link", "scrollto", { active: currentPath === "/" }]}
             aria-current={currentPath === "/" ? "page" : undefined}
-            href={`${basePath}/`}
+            href={assetPath("/")}
           >
             Inicio
           </a>
         </li>
         <li>
-          <a class="nav-link scrollto" href={`${basePath}/#success-stories`}>
+          <a class="nav-link scrollto" href={assetPath("/#success-stories")}>
             Historias de éxito
           </a>
         </li>
         <li>
-          <a class="nav-link scrollto" href={`${basePath}/#about`}>
+          <a class="nav-link scrollto" href={assetPath("/#about")}>
             Nosotros
           </a>
         </li>
         <li>
-          <a class="nav-link scrollto" href={`${basePath}/#services`}>
+          <a class="nav-link scrollto" href={assetPath("/#services")}>
             Servicios
           </a>
         </li>
         <li>
-          <a class="nav-link scrollto" href={`${basePath}/#celebrity-gallery`}>
+          <a class="nav-link scrollto" href={assetPath("/#celebrity-gallery")}>
             Somos un equipo
           </a>
         </li>
@@ -45,7 +46,7 @@ const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") 
           <a
             class:list={["nav-link", { active: currentPath === "/suplementos" }]}
             aria-current={currentPath === "/suplementos" ? "page" : undefined}
-            href={`${basePath}/suplementos`}
+            href={assetPath("/suplementos")}
           >
             Suplementos
           </a>
@@ -54,16 +55,25 @@ const currentPath = Astro.url.pathname.replace(basePath, "").replace(/\/$/, "") 
           <a
             class:list={["nav-link", { active: currentPath === "/ropa" }]}
             aria-current={currentPath === "/ropa" ? "page" : undefined}
-            href={`${basePath}/ropa`}
+            href={assetPath("/ropa")}
           >
             Ropa
           </a>
         </li>
         <li>
           <a
+            class:list={["nav-link", { active: currentPath === "/recomendados" }]}
+            aria-current={currentPath === "/recomendados" ? "page" : undefined}
+            href={assetPath("/recomendados")}
+          >
+            Recomendados
+          </a>
+        </li>
+        <li>
+          <a
             class:list={["nav-link", { active: currentPath === "/faq" }]}
             aria-current={currentPath === "/faq" ? "page" : undefined}
-            href={`${basePath}/faq`}
+            href={assetPath("/faq")}
           >
             F.A.Q
           </a>
