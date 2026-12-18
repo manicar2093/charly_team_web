@@ -42,7 +42,7 @@ export const services = [
 		title: "Recomendados",
 		icon: "bx bxs-group",
 		description: "¡Conoce al equipo de profesionales que hace posible el #CharlyTeam!",
-		buttonAnchor: "/colaboradores",
+		buttonAnchor: "/recomendados",
 		buttonText: "Ver recomendados"
 	},
 ];
