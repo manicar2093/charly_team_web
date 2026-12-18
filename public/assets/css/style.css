@@ -330,9 +330,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 #hero h3 {
   background: rgba(255, 255, 255, 0.1);
-  color: #fff;
   font-size: 26px;
-  padding: 10px 30px;
   margin-bottom: 30px;
   border-radius: var(--border-radius);
 }
@@ -367,10 +365,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 768px) {
-  #hero {
-
-
-  }
   #hero h3 {
     font-size: 22px;
   }
