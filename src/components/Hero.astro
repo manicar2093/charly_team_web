@@ -4,17 +4,36 @@ import { assetPath } from "../utils/assetPath";
 
 <!-- ======= Hero Section ======= -->
 <section id="hero">
-  <div class="hero-container">
-    <h1>Conoce tu potencial y llega a lo más alto</h1>
-    <img
-      class="hero-logo"
-      src={assetPath("assets/img/logo_transparente.png")}
-      alt="Logo #CharlyTeam"
-    />
-    <h2>Acondicionamiento físico, Nutrición Deportiva y Estética Corporal</h2>
-    <a href="#services" class="btn-get-started scrollto">
-      Nuestros Servicios
-    </a>
-  </div>
+    <div class="hero-container">
+        <h1>Conoce tu potencial y llega a lo más alto</h1>
+        <img
+            class="hero-logo"
+            src={assetPath("assets/img/logo_transparente.png")}
+            alt="Logo #CharlyTeam"
+        />
+        <h2>
+            Acondicionamiento físico, Nutrición Deportiva y Estética Corporal
+        </h2>
+
+        <div class="row border-top border-primary pt-4">
+            <div class="col-12 col-sm-6">
+                <p>¿Comenzmos tu transformación? Conoce nuestros</p>
+                <a href="#services" class="btn-get-started scrollto">
+                    Servicios
+                </a>
+            </div>
+            <div class="col-12 col-sm-6 mt-3 mt-sm-0">
+                <p>
+                    ¿Necesitas otro servicio para tu progreso? Conoce nuestros
+                </p>
+                <a
+                    href=`${assetPath("/colaboradores")}`
+                    class="btn-get-started scrollto"
+                >
+                    Recomendados
+                </a>
+            </div>
+        </div>
+    </div>
 </section>
 <!-- End Hero -->
