@@ -41,7 +41,7 @@ export const services = [
 	{
 		title: "Recomendados",
 		icon: "bx bxs-group",
-		description: "¡Conoce al equipo de profesionales que hace posible el #CharlyTeam!",
+		description: "Profesionales recomendados por el #CharlyTeam para acompañarte en tu proceso.",
 		buttonAnchor: "/recomendados",
 		buttonText: "Ver recomendados"
 	},
