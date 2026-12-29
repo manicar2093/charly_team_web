@@ -1,146 +1,124 @@
 ---
-import SectionTitle from "../components/SectionTitle.astro";
-import Service from "../components/Service.astro";
 import Layout from "../layouts/Layout.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import SuccessStoryCard from "../components/SuccessStoryCard.astro";
+import Button from "../components/Button.astro";
 
-import {services} from "../data/services";
-import {successStoriesSliceItems} from "../data/successStoriesImages";
-import {celebritySlidirImages} from "../data/celebritySliderImages";
-import GridPhotos from "../components/GridPhotos.astro";
+import { services, serviceCtas } from "../data/services";
+import { successStoriesSliceItems } from "../data/successStoriesImages";
+import { celebritySlidirImages } from "../data/celebritySliderImages";
 import { assetPath } from "../utils/assetPath";
 ---
 
 <Layout>
-
-    <section id="about" class="about">
-        <div class="container">
-            <SectionTitle
-                    title="Nosotros"
-                    subtitle="Conoce a nuestro embajador"
-                    onBlue="CHARLY CAMPOS"
-                    paragraph="¡Juntos vamos al éxito!"
-            />
-
-            <div class="row content">
-                <div class="col-lg-6">
-                    <div class="member-img">
-                        <img src={assetPath("assets/img/coach/coach_10.jpg")} class="img-fluid" alt="embassador"/>
-                    </div>
-                </div>
-                <div class="col-lg-6 pt-4 pt-lg-0 flex-p">
-                    <p>
-                        Al igual que tú yo <span class="fw-bold">amo mi vida</span> y <span
-                            class="fw-bold">cuido mi salud</span
-                    >. Me gusta el deporte y el estilo de vida en torno a él.
-                    </p>
-                    <p>
-                        Desde que comenze este proyecto la <span class="fw-bold"
-                    >actividad física</span
-                    > y la <span class="fw-bold">buena alimentación</span> han sido mis motores
-                        e inspiración para dar mis mejores pasos cada vez con mayor fuerza y
-                        siempre apuntando al próximo reto. Me gusta encontrarme y convivir con
-                        personas que tienen buenos deseos, pasión, entrega y que quieren darle
-                        un cambio saludable a su vida, es por ello que yo, <span
-                            class="fw-bold">tu amigo Charly Campos,</span
-                    > te doy la más cordial bienvenida a <span class="fw-bold"
-                    >la familia del #CharlyTeam</span
-                    >.
-                    </p>
-                    <p class="mb-3 fw-lighter">
-                        <span class="fw-bold">Entrenador y preparador físico para la salud.</span>
-                        <span class="d-block">SEP/CONADE/RENADEP/ITPF</span>
-                        <span class="d-block">CedProf 14610</span>
-                    </p>
-
-                    <p class="fw-lighter">
-                        <span class="fw-bold">Licenciado en P. En Cultura Física y Gestión Deportiva.</span>
-                        <span class="d-block">Matricula U99423023</span>
-                    </p>
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-[radial-gradient(70%_60%_at_80%_40%,rgba(255,74,13,.42),transparent_70%)] pt-[18px] pb-9 d:pt-6">
+        <div class="mx-auto max-w-[1040px] px-[18px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-[18px] *:min-w-0 d:gap-7">
+            <div>
+                <img class="mx-auto mb-1.5 w-[min(70%,240px)] d:mx-0 d:mb-0 d:w-[150px]" src={assetPath("assets/img/logo.png")} alt="#CharlyTeam">
+                <h1 class="font-disp font-black italic uppercase leading-[.95] text-balance mt-2.5 mb-3 -rotate-4 text-[13vw] d:mt-3.5 d:mb-4 d:text-[clamp(54px,11vw,112px)]">
+                    Conoce tu <span class="bg-linear-to-b from-hot via-fire via-55% to-ember bg-clip-text pr-[.1em] text-transparent">potencial</span> y llega a lo más alto
+                </h1>
+                <p class="mt-8 mb-5 font-bold">Acondicionamiento físico, nutrición deportiva y estética corporal</p>
+                <div class="grid grid-cols-1 gap-3.5 d:flex d:flex-wrap">
+                    <Button href="#servicios">Servicios</Button>
+                    <Button href="/expertos">Expertos</Button>
                 </div>
             </div>
+            <img class="mx-auto hidden h-[min(760px,90vh)] w-auto max-w-full object-contain drop-shadow-[0_0_28px_rgba(255,74,13,.45)] d:block d:animate-entra motion-reduce:animate-none" src={assetPath("assets/img/charly-hero.png")} alt="Entrenador del #CharlyTeam de brazos cruzados">
         </div>
     </section>
-    <section id="success-stories" class="success-stories">
-        <div class="container">
-            <SectionTitle
-                    title="Historias de Éxito"
-                    subtitle="Muchos ya lo han"
-                    onBlue="Logrado"
-                    paragraph="¡Esfuerzate y lo lograras!"
-            />
-            <div class="row row-cols-1 row-cols-md-2">
+
+    <!-- Banda decorativa -->
+    <div class="h-2.5 -rotate-2 bg-[linear-gradient(90deg,transparent,var(--color-fire)_30%,var(--color-hot),transparent)]"></div>
+
+    <!-- Historias de éxito -->
+    <section class="py-[30px] d:py-10">
+        <div class="mx-auto max-w-[1040px] px-[18px]">
+            <SectionTitle title="Historias de éxito" />
+            <div class="flex snap-x snap-mandatory overflow-x-auto pb-2.5 *:min-w-0 *:shrink-0 *:grow-0 *:snap-start d:grid d:overflow-visible d:pb-0 gap-3 *:basis-[80%] d:grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] d:gap-3.5">
                 {
                     successStoriesSliceItems.map((item) => (
-                            <div class="col d-flex align-items-stretch justify-content-center">
-                                <div class="member">
-                                    <div class="member-img">
-                                        <img src={assetPath(item.imgSrc)} class="img-fluid" alt={item.imgAlt}/>
-                                    </div>
-                                    {item.memberInfo && (
-                                            <div class="member-info">
-                                                <p>
-                                                    {item.memberInfo}
-                                                </p>
-                                            </div>
-
-                                    )}
-                                </div>
-                            </div>
+                        <SuccessStoryCard imgSrc={item.imgSrc} memberInfo={item.memberInfo} />
                     ))
                 }
             </div>
         </div>
     </section>
 
-
-    <section id="services" class="services">
-        <div class="container">
-            <SectionTitle
-                    title="Productos y Servicios"
-                    paragraph="En el #CharlyTeam tenemos todo lo necesario para lograr tu objetivo!"
-            />
-            <div class="row">
+    <!-- Productos y servicios -->
+    <section id="servicios" class="py-[30px] d:py-10">
+        <div class="mx-auto max-w-[1040px] px-[18px]">
+            <SectionTitle title="Productos y servicios" />
+            <div class="flex snap-x snap-mandatory overflow-x-auto pb-2.5 *:min-w-0 *:shrink-0 *:grow-0 *:snap-start d:grid d:overflow-visible d:pb-0 gap-3 *:basis-[80%] d:grid-cols-[repeat(auto-fit,minmax(230px,1fr))] d:gap-3.5">
                 {
-                    services.map((item) => (
-                            <Service
-                                    title={item.title}
-                                    icon={item.icon}
-                                    description={item.description}
-                                    buttonAnchor={item.buttonAnchor}
-                                    buttonText={item.buttonText}
-                            />
+                    services.map((service) => (
+                        <ServiceCard title={service.title} description={service.description} />
+                    ))
+                }
+            </div>
+            <div class="grid grid-cols-1 gap-3.5 d:flex d:flex-wrap mt-6">
+                {
+                    serviceCtas.map((cta) => (
+                        <Button href={cta.href}>{cta.text}</Button>
                     ))
                 }
             </div>
         </div>
     </section>
 
-    <section id="cta" class="cta">
-        <div class="container">
-            <div class="text-center">
-                <h3>Somos #CharlyTeam</h3>
-                <p class="fst-italic">
-                    Somos un equipo que nos gusta la actividad física,
-                    la buena alimentación que no deja de luchar por alcanzar
-                     sus sueños. Podemos caernos pero también sabemos levantarnos
-                     y vivir con pasión día a día.
-                </p>
+    <!-- Bio Charly Campos -->
+    <section class="py-[30px] d:py-10">
+        <div class="mx-auto max-w-[1040px] px-[18px]">
+            <SectionTitle title="Charly Campos" />
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-[18px] *:min-w-0 d:gap-7">
+                <img class="w-full" src={assetPath("assets/img/charly.jpg")} alt="Charly Campos">
+                <div>
+                    <p>
+                        Al igual que tú yo <span class="font-bold">amo mi vida</span> y <span class="font-bold">cuido mi salud</span>. Me gusta el deporte y el estilo de vida en torno a él.
+                    </p>
+                    <p class="mt-4">
+                        Desde que comencé este proyecto la <span class="font-bold">actividad física</span> y la <span class="font-bold">buena alimentación</span> han sido mis motores e inspiración para dar mis mejores pasos cada vez con mayor fuerza y siempre apuntando al próximo reto. Me gusta encontrarme y convivir con personas que tienen buenos deseos, pasión, entrega y que quieren darle un cambio saludable a su vida, es por ello que yo, <span class="font-bold">tu amigo Charly Campos,</span> te doy la más cordial bienvenida a <span class="font-bold">la familia del #CharlyTeam</span>.
+                    </p>
+                    <div class="mt-[18px] border-l-4 border-fire pl-3.5 wrap-anywhere">
+                        <b>Entrenador y preparador físico para la salud</b>
+                        <span class="block">SEP/CONADE/RENADEP/ITPF</span>
+                        <span class="block">CedProf 14610</span>
+                        <b class="mt-2 block">Licenciado en P. En Cultura Física y Gestión Deportiva.</b>
+                        <span class="block">Matrícula U99423023</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="celebrity-gallery" class="celebrity-gallery">
-        <div class="container">
-            <SectionTitle
-                    title="Las celebridades "
-                    subtitle="que siempre han estado con nosotros"
-                    onBlue=""
-                    paragraph=""
-            />
-            <div class="row">
-                <GridPhotos items={celebritySlidirImages} gridName="celebrity-gallery"/>
-            </div>
+    <!-- Banner #CharlyTeam -->
+    <section class="border-y-3 border-fire py-16 text-center bg-cover bg-center" style={`background-image: linear-gradient(rgba(11,10,10,.72),rgba(11,10,10,.82)),url(${assetPath("assets/img/celebrities/celebrity_59.jpg")});`}>
+        <div class="mx-auto max-w-[1040px] px-[18px]">
+            <h2 class="font-disp font-black italic uppercase leading-[.95] text-balance mb-4 text-[clamp(36px,8vw,60px)]">
+                Somos <span class="bg-linear-to-b from-hot via-fire via-55% to-ember bg-clip-text pr-[.1em] text-transparent">#CharlyTeam</span>
+            </h2>
+            <p class="mx-auto max-w-[52ch] text-[19px] italic">
+                Somos un equipo que nos gusta la actividad física, la buena alimentación que no deja de luchar por alcanzar sus sueños. Podemos caernos pero también sabemos levantarnos y vivir con pasión día a día.
+            </p>
         </div>
     </section>
 
+    <!-- Siempre con nosotros -->
+    <section class="py-[30px] d:py-10">
+        <div class="mx-auto max-w-[1040px] px-[18px]">
+            <SectionTitle title="Siempre con nosotros" />
+            <div class="flex snap-x snap-mandatory overflow-x-auto pb-2.5 *:min-w-0 *:shrink-0 *:grow-0 *:snap-start d:grid d:overflow-visible d:pb-0 gap-3 *:basis-[58%] d:gap-1.5 d:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">
+                {
+                    celebritySlidirImages.slice(0, 6).map((item) => (
+                        <img class="aspect-4/5 w-full object-cover" src={assetPath(item.imgSrc)} alt={item.imgAlt || "Charly con integrantes del equipo"}>
+                    ))
+                }
+            </div>
+            <p class="mt-[22px]">
+                <Button href="/famosos">Ver a Los Famosos</Button>
+            </p>
+        </div>
+    </section>
 </Layout>
