@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0a0a;
+  --color-panel: #171312;
+  --color-ink: #f7f3ef;
+  --color-muted: #b9aea7;
+  --color-fire: #ff4a0d;
+  --color-hot: #ff8a12;
+  --color-ember: #d81e06;
+  --font-disp: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-script: "Kaushan Script", cursive;
+  --breakpoint-d: 701px;
+
+  @keyframes entra {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
