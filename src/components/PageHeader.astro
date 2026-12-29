@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<div class="bg-[radial-gradient(60%_90%_at_85%_50%,rgba(255,74,13,.45),transparent_70%)] pt-[34px] pb-2">
+  <div class="mx-auto max-w-[1040px] px-[18px]">
+    <h1 class="font-disp font-black italic uppercase leading-[.95] text-balance -rotate-4 text-[14vw] d:text-[clamp(34px,9.6vw,120px)]">
+      {title}
+    </h1>
+    {subtitle && (
+      <p class="mt-[calc(12px+min(3.5vw,36px))] font-script text-[27px] leading-[1.35] text-fire d:text-[22px] d:leading-[1.55]">
+        {subtitle}
+      </p>
+    )}
+  </div>
+</div>
