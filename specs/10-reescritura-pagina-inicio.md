@@ -1,6 +1,6 @@
 # SPEC 10 — Reescritura de la página de inicio
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 09
 > **Date:** 2025-12-28
 > **Objective:** Reescribir `index.astro` con Tailwind siguiendo el nuevo diseño: hero, historias de éxito (las 15 en scroll horizontal / grid), servicios (5) + CTAs (3), bio de Charly, banner #CharlyTeam, galería del equipo + botón a Famosos.
@@ -99,18 +99,18 @@ export const serviceCtas: ServiceCta[] = [
 
 ## Acceptance criteria
 
-- [ ] `npm run build` sin errores.
-- [ ] `services.ts` tiene 5 servicios (sin icon) y `serviceCtas` con 3 objetos.
-- [ ] Hero con logo.png, h1 con "potencial" en gradiente, `charly-hero.png` con animación `d:animate-entra`.
-- [ ] 15 historias en scroll horizontal (mobile) / grid (desktop).
-- [ ] 5 servicios + 3 botones CTA (Ver suplementos, Ver ropa, Ver expertos).
-- [ ] Bio Charly Campos incluye el texto completo actual (3 párrafos + credenciales), no el resumen del new_design.
-- [ ] Banner "#CharlyTeam" incluye el subtítulo completo actual.
-- [ ] Banner "#CharlyTeam" con imagen de fondo y overlay.
-- [ ] Galería 6 fotos + botón "Ver a Los Famosos".
-- [ ] Todos los botones usan `Button.astro`.
-- [ ] `ServiceCard.astro` y `SuccessStoryCard.astro` son reutilizables.
-- [ ] `/recomendados` redirige a `/expertos`.
+- [x] `npm run build` sin errores.
+- [x] `services.ts` tiene 5 servicios (sin icon) y `serviceCtas` con 3 objetos.
+- [x] Hero con logo.png, h1 con "potencial" en gradiente, `charly-hero.png` con animación `d:animate-entra`.
+- [x] 15 historias en scroll horizontal (mobile) / grid (desktop).
+- [x] 5 servicios + 3 botones CTA (Ver suplementos, Ver ropa, Ver expertos).
+- [x] Bio Charly Campos incluye el texto completo actual (3 párrafos + credenciales), no el resumen del new_design.
+- [x] Banner "#CharlyTeam" incluye el subtítulo completo actual.
+- [x] Banner "#CharlyTeam" con imagen de fondo y overlay.
+- [x] Galería 6 fotos + botón "Ver a Los Famosos".
+- [x] Todos los botones usan `Button.astro`.
+- [x] `ServiceCard.astro` y `SuccessStoryCard.astro` son reutilizables.
+- [x] `/recomendados` redirige a `/expertos`.
 
 ## Decisions
 
