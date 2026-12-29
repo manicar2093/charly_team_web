@@ -1,17 +1,24 @@
 {
-  "version": 1,
   "skills": {
     "spec": {
-      "source": "klerith/fernando-skills",
-      "sourceType": "github",
+      "computedHash": "3b0ca8e8732f4218bddbd200ecdee00a040649a195b2528727d43334a019e48c",
       "skillPath": "skills/engineering/spec/SKILL.md",
-      "computedHash": "90ca3606982457b3be160deb081ccce982df1f421588e2fa4af52713e56e056e"
+      "source": "klerith/fernando-skills",
+      "sourceType": "github"
     },
     "spec-impl": {
-      "source": "klerith/fernando-skills",
-      "sourceType": "github",
+      "computedHash": "12f1ee6fa48eea84f39cd1b3f9f567205505fd56eb0dac2565c5c48bf041f255",
       "skillPath": "skills/engineering/spec-impl/SKILL.md",
-      "computedHash": "b88c843b503cdb01f3c1e7403ca24ec64f0369c50c39dee0fd6b00b2ca2181f9"
+      "source": "klerith/fernando-skills",
+      "sourceType": "github"
+    },
+    "tailwind-best-practices": {
+      "commit": "61fe3133a4c9618f8076f9fe66df6f3ea971d895",
+      "computedHash": "3804df51ba1b02b2dfa0a2285bcc45f3b1664f1e57f2791db77a29537e24302c",
+      "skillPath": "skills/tailwind-best-practices/SKILL.md",
+      "source": "ofershap/tailwind-best-practices",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

@@ -33,6 +33,25 @@ Spec states: `Draft` → `In review` → `Approved` → `Implemented` (or `Obsol
 by `/spec-impl` (`spec-NN-slug`) are the exception to the `feat/*` convention
 (see Deploy below) — merge them to `main` via PR as usual.
 
+### Tailwind CSS Best Practices
+
+El skill `tailwind-best-practices` está disponible para asegurar que todo código CSS generado siga las mejores prácticas de Tailwind CSS v4. Este skill se activa automáticamente cuando el agente trabaja con código que incluye clases de Tailwind.
+
+**Cuándo se usa:**
+- Al escribir o modificar componentes con clases de Tailwind
+- Al crear o editar archivos CSS/PostCSS del proyecto
+- Al generar estilos personalizados o utilities customizadas
+
+**Reglas principales:**
+- Usa `@import "tailwindcss"` en lugar de directivas `@tailwind`
+- Configuración CSS-first con `@theme` (no `tailwind.config.js` salvo necesidad dinámica)
+- Sintaxis moderna de opacidad: `bg-blue-500/50` en lugar de `bg-opacity-*`
+- Usa `@utility` para utilities customizadas, no `@layer utilities`
+- Usa `bg-linear-to-*` para gradientes, no `bg-gradient-to-*`
+- Plugin PostCSS: `@tailwindcss/postcss`, no `tailwindcss`
+
+Este skill previene patrones obsoletos de Tailwind v3 que los agentes generan comúnmente por estar entrenados en datos antiguos.
+
 ## Deploy (CI-driven)
 
 - Push to `main` → `.github/workflows/deploy_prod.yml` builds and publishes to GitHub Pages (Node 26; passes `--site`/`--base` to `astro build`).
