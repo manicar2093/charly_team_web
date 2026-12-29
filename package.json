@@ -9,7 +9,10 @@
     "preview": "astro preview",
     "astro": "astro"
   },
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "dependencies": {
-    "astro": "^5.10.1"
+    "astro": "^7.5.2"
   }
 }

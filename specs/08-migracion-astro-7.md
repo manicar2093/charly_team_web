@@ -1,8 +1,9 @@
 # SPEC 07 — Migración de Astro 5.10.1 a 7.5.2 (saltos escalonados 5→6→7)
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** Ninguno. (La verificación protege los invariantes de SPEC 04, SPEC 05 y SPEC 06, todos Implementado.)
 > **Date:** 2026-12-18
+> **Implemented:** 2026-12-28
 > **Objective:** Migrar el sitio de Astro 5.10.1 a la última estable (7.5.2) en saltos escalonados 5.10.1 → 6.4.8 → 7.5.2, sin cambios funcionales ni adopción de features nuevas.
 
 ## Por qué existe este spec

@@ -2,7 +2,7 @@
 
 ## Project
 
-Static Astro 5 site (Spanish marketing content) for #CharlyTeam, a fitness-coach brand. Ported from the BootstrapMade "Tempo" Bootstrap template (see `Readme.txt`). `astro.config.mjs` is empty: default static output, no SSR, no integrations, no client framework.
+Static Astro 7 site (Spanish marketing content) for #CharlyTeam, a fitness-coach brand. Ported from the BootstrapMade "Tempo" Bootstrap template (see `Readme.txt`). `astro.config.mjs` is empty: default static output, no SSR, no integrations, no client framework. Requires Node ≥ 22.23.4 (`.nvmrc` pins v26.13.1).
 
 ## Commands
 
@@ -35,14 +35,13 @@ by `/spec-impl` (`spec-NN-slug`) are the exception to the `feat/*` convention
 
 ## Deploy (CI-driven)
 
-- Push to `main` → `.github/workflows/deploy_prod.yml` builds and publishes to GitHub Pages (Node 20; passes `--site`/`--base` to `astro build`).
-- Push to `development` → `.github/workflows/deploy-dev.yml` builds and syncs `dist/` to a dev S3 bucket.
-- Ignore `.github/workflows/deploy-prod_deprecated.yml` (dead). The manual `aws s3 sync` flow in `README.md` is legacy — CI is authoritative.
+- Push to `main` → `.github/workflows/deploy_prod.yml` builds and publishes to GitHub Pages (Node 26; passes `--site`/`--base` to `astro build`).
+- `.github/workflows/deploy-s3-manual.yml` — manual trigger (`workflow_dispatch`) that syncs `dist/` to an S3 bucket (Node 26).
 - Commits follow conventional style (`feat:`, `chore:`); work happens on `feat/*` branches merged to `main` via PRs.
 
 ## Architecture
 
-- `src/pages/` — 4 routes: `index` (the real landing page), `faq` (only renders `<FAQ />`), and `supplements` / `clothes` (unfinished stubs — don't assume their content is final).
+- `src/pages/` — 5 routes: `index` (the real landing page), `faq` (only renders `<FAQ />`), `ropa` (clothes catalog with lightbox), `suplementos` (supplements catalog with lightbox), and `recomendados` (recommendations).
 - `src/data/*.ts` — content: services, products, photo/slider lists. Pages import these and map over them; change site content here, not in page markup.
 - `src/layouts/Layout.astro` — per-page chrome (Header/Hero/Footer/Head) and the global vendored scripts (Bootstrap, GLightbox, Swiper, `assets/js/main.js`) loaded via `is:inline`.
 - `public/assets/` — vendored template assets, not npm packages. Third-party libs live in `public/assets/vendor/` (Bootstrap, GLightbox, Swiper, boxicons…) — don't edit them; theme CSS/JS customization goes in `public/assets/css|js`; images go in `public/assets/img/<category>/`. Image `src` strings in `src/data/*.ts` are site-root-relative paths into this folder (e.g. `assets/img/coach/coach_1.jpg`).
