@@ -11,36 +11,6 @@ import { assetPath } from "../utils/assetPath";
 ---
 
 <Layout>
-    <section id="success-stories" class="success-stories">
-        <div class="container">
-            <SectionTitle
-                    title="Historias de Éxito"
-                    subtitle="Muchos ya lo han"
-                    onBlue="Logrado"
-                    paragraph="¡Esfuerzate y lo lograras!"
-            />
-            <div class="row row-cols-1 row-cols-md-2">
-                {
-                    successStoriesSliceItems.map((item) => (
-                            <div class="col d-flex align-items-stretch justify-content-center">
-                                <div class="member">
-                                    <div class="member-img">
-                                        <img src={assetPath(item.imgSrc)} class="img-fluid" alt={item.imgAlt}/>
-                                    </div>
-                                    {item.memberInfo && (
-                                            <div class="member-info">
-                                                <p>
-                                                    {item.memberInfo}
-                                                </p>
-                                            </div>
-                                    )}
-                                </div>
-                            </div>
-                    ))
-                }
-            </div>
-        </div>
-    </section>
 
     <section id="about" class="about">
         <div class="container">
@@ -90,6 +60,38 @@ import { assetPath } from "../utils/assetPath";
             </div>
         </div>
     </section>
+    <section id="success-stories" class="success-stories">
+        <div class="container">
+            <SectionTitle
+                    title="Historias de Éxito"
+                    subtitle="Muchos ya lo han"
+                    onBlue="Logrado"
+                    paragraph="¡Esfuerzate y lo lograras!"
+            />
+            <div class="row row-cols-1 row-cols-md-2">
+                {
+                    successStoriesSliceItems.map((item) => (
+                            <div class="col d-flex align-items-stretch justify-content-center">
+                                <div class="member">
+                                    <div class="member-img">
+                                        <img src={assetPath(item.imgSrc)} class="img-fluid" alt={item.imgAlt}/>
+                                    </div>
+                                    {item.memberInfo && (
+                                            <div class="member-info">
+                                                <p>
+                                                    {item.memberInfo}
+                                                </p>
+                                            </div>
+
+                                    )}
+                                </div>
+                            </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
 
     <section id="services" class="services">
         <div class="container">
