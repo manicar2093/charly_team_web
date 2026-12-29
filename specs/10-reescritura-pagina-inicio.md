@@ -1,0 +1,108 @@
+# SPEC 10 — Reescritura de la página de inicio
+
+> **Status:** Draft
+> **Depends on:** SPEC 09
+> **Date:** 2025-12-28
+> **Objective:** Reescribir `index.astro` con Tailwind siguiendo el nuevo diseño: hero, historias de éxito (las 15 en scroll horizontal / grid), servicios (5) + CTAs (3), bio de Charly, banner #CharlyTeam, galería del equipo + botón a Famosos.
+
+## Por qué existe este spec
+
+El index es la landing page del sitio. Con el nuevo diseño de Tailwind, necesita reescribirse completamente para usar los componentes shared de SPEC 09 y respetar la maquetación del nuevo diseño. Además, `services.ts` debe simplificarse (eliminar los 3 servicios extras que aparecen como botones al final del grid, los cuales se convierten en un array separado de CTAs).
+
+## Scope
+
+**In:**
+
+- `src/pages/index.astro`: reescritura completa siguiendo `new_design/index.html`.
+- `src/data/services.ts`: reducir a 5 servicios (sin iconos boxicon). Añadir `serviceCtas` array con 3 objetos.
+- `src/components/ServiceCard.astro`: nuevo. Props: `title`, `description`. Panel con borde + h3 + p.
+- `src/components/SuccessStoryCard.astro`: nuevo. Props: `imgSrc`, `memberInfo`. Panel con imagen + texto itálico.
+
+**Out of scope (for future specs):**
+
+- Cambiar contenido de `successStoriesImages.ts` (las 15 se mantienen).
+- Lightbox en historias ni servicios (sin GLightbox).
+
+## Regla de ejecución obligatoria
+
+**Paso a paso con autorización explícita.** El implementador no puede avanzar al siguiente paso del plan sin confirmación del usuario. Después de cada paso: detenerse, mostrar el cambio, esperar indicación. No hay atajos ni pasos "obvios" que se ejecuten sin preguntar.
+
+1. Ejecutar **un solo paso** del Implementation plan a la vez.
+2. Mostrar al usuario qué cambió (diff o resumen).
+3. **Esperar autorización explícita** antes de continuar.
+4. No asumir, no acelerar, no saltar pasos aunque parezcan triviales.
+5. Si el usuario pide ajustes, aplicarlos antes de avanzar.
+
+## Data model
+
+```ts
+// src/data/services.ts
+export interface Service {
+  title: string;
+  description: string;
+}
+
+export const services: Service[] = [
+  { title: "Biotest", description: "Conoce las condiciones actuales de tu cuerpo mediante un estudio llamado Biotest." },
+  { title: "Entrenamiento personalizado", description: "Deja que nuestros entrenadores te guíen a alcanzar tus objetivos." },
+  { title: "Plan de alimentación", description: "Qué y cuánto comer de acuerdo a tu objetivo y tus condiciones." },
+  { title: "Rutina de entrenamiento", description: "Mantén tu cuerpo fuerte y sano con un programa de actividad física." },
+  { title: "Servicio a distancia", description: "¿Tienes dudas? Contáctanos por redes sociales y te ayudaremos." },
+];
+
+export interface ServiceCta {
+  text: string;
+  href: string;
+}
+
+export const serviceCtas: ServiceCta[] = [
+  { text: "Ver suplementos", href: "/suplementos" },
+  { text: "Ver ropa", href: "/ropa" },
+  { text: "Ver expertos", href: "/recomendados" },
+];
+```
+
+## Implementation plan
+
+1. Actualizar `services.ts`: eliminar los 3 servicios extras + el campo `icon` boxicon. Añadir `serviceCtas` con 3 objetos. Build verde.
+2. Crear `ServiceCard.astro`: panel con borde `border-[#3a241b]` + `bg-panel`, h3 con `font-disp font-black italic uppercase` + p.
+3. Crear `SuccessStoryCard.astro`: panel con borde + imagen (aspect-4/5 en mobile, aspect en desktop) + p itálico.
+4. Reescribir `index.astro` completo siguiendo el new_design:
+   - **Hero:** logo.png + h1 "Conoce tu **potencial**" (con gradiente) + subtítulo + 2 botones (Servicios → `#servicios`, Expertos → `/recomendados`) + `charly-hero.png` con animación `d:animate-entra`.
+   - **Banda decorativa:** div con gradiente 90deg fire→hot.
+   - **Historias de éxito:** `SectionTitle` "Historias de éxito" + las 15 stories de `successStoriesSliceItems` en scroll horizontal (mobile) / grid (desktop).
+   - **Productos y servicios:** `SectionTitle` "Productos y servicios" + grid de 5 `ServiceCard` + 3 `Button` de `serviceCtas` (Ver suplementos, Ver ropa, Ver expertos).
+   - **Bio Charly Campos:** grid con `charly.jpg` + texto + credenciales.
+   - **Banner "#CharlyTeam":** fondo con imagen (`assets/img/celebrities/celebrity_59.jpg`) + overlay oscuro + h2 con "#CharlyTeam" en gradiente.
+   - **Siempre con nosotros:** 6 fotos (`celebritySlidirImages` del 1 al 6) + `Button` "Ver a Los Famosos" (→ `/famosos`).
+5. `npm run build` + `npm run preview`: verificar que todas las secciones renderizan correctamente.
+
+## Acceptance criteria
+
+- [ ] `npm run build` sin errores.
+- [ ] `services.ts` tiene 5 servicios (sin icon) y `serviceCtas` con 3 objetos.
+- [ ] Hero con logo.png, h1 con "potencial" en gradiente, `charly-hero.png` con animación `d:animate-entra`.
+- [ ] 15 historias en scroll horizontal (mobile) / grid (desktop).
+- [ ] 5 servicios + 3 botones CTA (Ver suplementos, Ver ropa, Ver expertos).
+- [ ] Bio con `charly.jpg` + credenciales.
+- [ ] Banner "#CharlyTeam" con imagen de fondo y overlay.
+- [ ] Galería 6 fotos + botón "Ver a Los Famosos".
+- [ ] Todos los botones usan `Button.astro`.
+- [ ] `ServiceCard.astro` y `SuccessStoryCard.astro` son reutilizables.
+
+## Decisions
+
+- **Sí:** mantener las 15 historias — el usuario lo pidió explícitamente.
+- **Sí:** scroll-snap CSS en mobile, grid en desktop — sin Swiper.
+- **Sí:** `serviceCtas` como array separado — son CTAs del equipo de servicios.
+- **Sí:** usar `charly-hero.png` del new_design.
+- **Sí:** usar `celebrity_59.jpg` como fondo del banner "Somos #CharlyTeam" (imagen existente en assets).
+- **No:** Swiper para el carrusel — CSS scroll-snap nativo.
+- **No:** lightbox (sin GLightbox).
+- **No:** mantener el campo `icon` en `services.ts` — sin Boxicons.
+
+## What is **not** in this spec
+
+- Cambiar el contenido de `successStoriesImages.ts` ni `celebritySliderImages.ts`.
+- Lightbox en historias ni servicios.
+- Implementación de Swiper ni GLightbox.
