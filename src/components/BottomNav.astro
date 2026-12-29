@@ -1,0 +1,22 @@
+---
+import { navItems } from "../data/nav";
+import Icon from "./Icon.astro";
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="fixed inset-x-0 bottom-0 z-50 flex border-t border-white/10 bg-panel d:hidden" aria-label="Navegación móvil">
+  {navItems.map((item) => {
+    const isActive = item.match.some((m) => currentPath === m);
+    return (
+      <a
+        href={item.href}
+        class="flex min-h-14 flex-1 flex-col items-center gap-[3px] py-2 font-disp text-xs font-semibold uppercase text-muted aria-[current=page]:text-fire"
+        aria-current={isActive ? "page" : undefined}
+      >
+        <Icon name={item.icon} />
+        {item.labelMobile}
+      </a>
+    );
+  })}
+</nav>

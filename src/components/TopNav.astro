@@ -1,0 +1,20 @@
+---
+import { navItems } from "../data/nav";
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="hidden d:flex items-center gap-1" aria-label="Navegación principal">
+  {navItems.map((item) => {
+    const isActive = item.match.some((m) => currentPath === m);
+    return (
+      <a
+        href={item.href}
+        class="px-2.5 py-1 font-disp text-[17px] font-extrabold uppercase text-muted aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_-3px_var(--color-fire)]"
+        aria-current={isActive ? "page" : undefined}
+      >
+        {item.label}
+      </a>
+    );
+  })}
+</nav>
