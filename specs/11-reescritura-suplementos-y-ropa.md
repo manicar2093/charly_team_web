@@ -14,13 +14,19 @@ Las páginas de suplementos y ropa son similares en estructura: un page header +
 **In:**
 
 - `src/pages/suplementos.astro`: reescritura completa. PageLayout + grid de 6 productos (imagen + título). Clic en producto → lightbox con imagen back (sin hint "Ver información").
-- `src/pages/ropa.astro`: reescritura completa. PageLayout + grid de imágenes (las 17 de assets).
+- `src/pages/ropa.astro`: reescritura completa. PageLayout + grid de imágenes (las 21 de assets: 17 originales + 4 nuevas).
 - `src/data/supplementProducts.ts`: simplificar a un solo `imgSrc` por producto (sin flip). Actualizar títulos del new_design.
+- `src/data/officialClothes.ts`: agregar las 4 nuevas imágenes de ropa con nombres descriptivos.
+- Mover imágenes de `new_clothes_pics/` a `public/assets/img/official_clothes/` con nuevos nombres:
+  - `2f608d14-a559-4fa2-a73a-94eaddb050fe.JPG` → `playera-manga-larga.jpg`
+  - `6c0ba52b-7542-43c7-8417-0c717dcda03f.JPG` → `playera-olimpica.jpg`
+  - `174e365b-37c7-43a1-a6e6-005c8fd752ce.JPG` → `playera-manga-corta.jpg`
+  - `b7c8c9cf-0a73-4932-95ec-4ebf2a09276a.JPG` → `ombligera-dama.jpg`
+- Eliminar carpeta `new_clothes_pics/` después de la implementación.
 
 **Out of scope (for future specs):**
 
 - Flip cards (el diseño actual usa lightbox, no flip cards).
-- Cambios en `officialClothes.ts` (ya tiene la estructura correcta).
 
 ## Regla de ejecución obligatoria
 
@@ -53,23 +59,42 @@ export const supplementProducts: SupplementProduct[] = [
 ];
 ```
 
-`officialClothes.ts` no cambia (ya tiene `imgSrc` + `imgAlt`, y se mantienen las 17 imágenes).
+```ts
+// src/data/officialClothes.ts - Nuevas entradas a agregar
+export const officialClothes: OfficialCloth[] = [
+  // ... 17 entradas existentes ...
+  // Nuevas entradas:
+  { imgSrc: "assets/img/official_clothes/playera-manga-larga.jpg", imgAlt: "Playera manga larga #CharlyTeam" },
+  { imgSrc: "assets/img/official_clothes/playera-olimpica.jpg", imgAlt: "Playera olímpica #CharlyTeam" },
+  { imgSrc: "assets/img/official_clothes/playera-manga-corta.jpg", imgAlt: "Playera manga corta #CharlyTeam" },
+  { imgSrc: "assets/img/official_clothes/ombligera-dama.jpg", imgAlt: "Ombligera para dama #CharlyTeam" }
+];
+```
 
 ## Implementation plan
 
-1. Actualizar `supplementProducts.ts`: actualizar títulos según el new_design (mantener estructura `{ imgFrontSrc, imgBackSrc, imgAlt, title }`). Build verde.
-2. Reescribir `suplementos.astro`: PageLayout con title "Suplementos" + subtitle "LifePro Supplements, la marca de la casa" + `SectionTitle` "La línea" + grid (1 col mobile / 2 cols desktop) de cards. Cada card: `<a class="portfolio-lightbox" data-gallery="supplement-products-gallery" href={product.imgBackSrc}>` + `<img src={product.imgFrontSrc} />` + `<h3>{product.title}</h3>`. Sin hint "Ver información".
-3. Reescribir `ropa.astro`: PageLayout con title "Ropa oficial" + subtitle "Entrena con el estilo del equipo" + grid (2 cols mobile / auto-fill 150px desktop) de cards con imagen `aspect-3/4`. Cada card: `border border-[#3a241b] bg-panel`.
-4. `npm run build` + `npm run preview`: verificar que las 2 páginas renderizan correctamente con las imágenes de assets.
+1. Mover y renombrar imágenes de `new_clothes_pics/` a `public/assets/img/official_clothes/`:
+   - `2f608d14-a559-4fa2-a73a-94eaddb050fe.JPG` → `playera-manga-larga.jpg`
+   - `6c0ba52b-7542-43c7-8417-0c717dcda03f.JPG` → `playera-olimpica.jpg`
+   - `174e365b-37c7-43a1-a6e6-005c8fd752ce.JPG` → `playera-manga-corta.jpg`
+   - `b7c8c9cf-0a73-4932-95ec-4ebf2a09276a.JPG` → `ombligera-dama.jpg`
+2. Actualizar `officialClothes.ts`: agregar las 4 nuevas entradas al final del array.
+3. Actualizar `supplementProducts.ts`: actualizar títulos según el new_design (mantener estructura `{ imgFrontSrc, imgBackSrc, imgAlt, title }`). Build verde.
+4. Reescribir `suplementos.astro`: PageLayout con title "Suplementos" + subtitle "LifePro Supplements, la marca de la casa" + `SectionTitle` "La línea" + grid (1 col mobile / 2 cols desktop) de cards. Cada card: `<a class="portfolio-lightbox" data-gallery="supplement-products-gallery" href={product.imgBackSrc}>` + `<img src={product.imgFrontSrc} />` + `<h3>{product.title}</h3>`. Sin hint "Ver información".
+5. Reescribir `ropa.astro`: PageLayout con title "Ropa oficial" + subtitle "Entrena con el estilo del equipo" + grid (2 cols mobile / auto-fill 150px desktop) de cards con imagen `aspect-3/4`. Cada card: `border border-[#3a241b] bg-panel`.
+6. Eliminar carpeta `new_clothes_pics/`.
+7. `npm run build` + `npm run preview`: verificar que las 2 páginas renderizan correctamente con las imágenes de assets (21 en ropa: 17 originales + 4 nuevas).
 
 ## Acceptance criteria
 
 - [ ] `npm run build` sin errores.
+- [ ] Las 4 imágenes nuevas están en `public/assets/img/official_clothes/` con nombres descriptivos.
+- [ ] `officialClothes.ts` tiene 21 entradas (17 originales + 4 nuevas).
+- [ ] Carpeta `new_clothes_pics/` eliminada.
 - [ ] `supplementProducts.ts` mantiene 6 productos con `{ imgFrontSrc, imgBackSrc, imgAlt, title }` y títulos del new_design.
 - [ ] Suplementos muestra grid con imagen front + título por producto.
 - [ ] Clic en producto abre lightbox con imagen back (GLightbox).
-- [ ] Ropa muestra grid con las 17 imágenes de assets.
-- [ ] `officialClothes.ts` sin cambios.
+- [ ] Ropa muestra grid con las 21 imágenes de assets.
 
 ## Decisions
 
@@ -77,13 +102,13 @@ export const supplementProducts: SupplementProduct[] = [
 - **Sí:** títulos del new_design ("Iso Zero proteína" etc.) — respetar el nuevo diseño.
 - **Sí:** eliminar el hint "Ver información" — el usuario lo pidió explícitamente.
 - **Sí:** mantener GLightbox para suplementos — funcionalidad confirmada por el usuario.
-- **Sí:** mantener las 17 imágenes de ropa — el usuario dijo "utiliza las imágenes que tenemos".
+- **Sí:** agregar las 4 nuevas imágenes de ropa de `new_clothes_pics/` a `public/assets/img/official_clothes/` con nombres descriptivos (`playera-manga-larga.jpg`, `playera-olimpica.jpg`, `playera-manga-corta.jpg`, `ombligera-dama.jpg`) — mejor mantenibilidad que los UUIDs originales.
+- **Sí:** eliminar carpeta `new_clothes_pics/` después de migrar las imágenes — evitar archivos duplicados.
 - **No:** flip cards (SPEC 03) — el nuevo diseño no las usa.
 - **No:** eliminar `imgBackSrc` de `supplementProducts.ts` — se usa para el lightbox.
 
 ## What is **not** in this spec
 
 - Flip cards (el diseño actual usa lightbox, no flip cards).
-- Cambios en `officialClothes.ts`.
-- Modificar el contenido de `official_products/` ni `official_clothes/`.
+- Modificar el contenido de `official_products/`.
 - Eliminar GLightbox (se mantiene para suplementos).
