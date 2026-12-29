@@ -3,11 +3,11 @@
 > **Status:** Draft
 > **Depends on:** SPEC 09, SPEC 10, SPEC 11, SPEC 12
 > **Date:** 2025-12-28
-> **Objective:** Reescribir el FAQ como `preguntas.astro` con `<details>` nativos y datos extraídos a `faq.ts`, eliminar todos los componentes obsoletos, y limpiar los assets de Bootstrap/Boxicons/Swiper/GLightbox del directorio `public/assets/`.
+> **Objective:** Reescribir el FAQ como `preguntas.astro` con `<details>` nativos y datos extraídos a `faq.ts`, eliminar todos los componentes obsoletos, y limpiar los assets de Bootstrap/Boxicons/Swiper del directorio `public/assets/`. GLightbox se mantiene para la funcionalidad de suplementos.
 
 ## Por qué existe este spec
 
-Este es el spec final de la migración de diseño. Después de que SPEC 09–12 hayan reescrito todas las páginas con Tailwind, este spec cierra el trabajo: crea la página de preguntas con el contenido data-driven, elimina todos los componentes que ya no se usan (porque se reescribieron), y limpia los assets de Bootstrap/Boxicons/Swiper/GLightbox del directorio `public/assets/` que quedaron sin uso.
+Este es el spec final de la migración de diseño. Después de que SPEC 09–12 hayan reescrito todas las páginas con Tailwind, este spec cierra el trabajo: crea la página de preguntas con el contenido data-driven, elimina todos los componentes que ya no se usan (porque se reescribieron), y limpia los assets de Bootstrap/Boxicons/Swiper del directorio `public/assets/` que quedaron sin uso. GLightbox se mantiene para la funcionalidad de lightbox en suplementos.
 
 ## Scope
 
@@ -18,7 +18,8 @@ Este es el spec final de la migración de diseño. Después de que SPEC 09–12 
 - `src/data/faq.ts`: nuevo archivo con las 9 preguntas/respuestas.
 - `src/components/FAQItem.astro`: nuevo componente que renderiza un `<details>` con `<summary>` + contenido.
 - Eliminar componentes obsoletos: `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`.
-- Eliminar `public/assets/vendor/`: bootstrap/, bootstrap-icons/, boxicons/, glightbox/, swiper/, remixicon/.
+- Eliminar `public/assets/vendor/`: bootstrap/, bootstrap-icons/, boxicons/, swiper/, remixicon/.
+- **Mantener** `public/assets/vendor/glightbox/` (se usa en suplementos).
 - Eliminar `public/assets/css/style.css` y `public/assets/js/main.js` (CSS y JS del template Tempo).
 
 **Out of scope (for future specs):**
@@ -94,7 +95,7 @@ export const faqItems: FAQItem[] = [
 4. Reemplazar `src/pages/faq.astro` con un redirect HTML (meta refresh a `/preguntas`).
 5. Verificar `astro.config.mjs` tiene `redirects: { '/faq': '/preguntas' }` (añadido en SPEC 12 como configuración). Si no, añadirlo.
 6. Eliminar componentes obsoletos: `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`. Build verde (ninguna página los importa ya).
-7. Eliminar `public/assets/vendor/bootstrap/`, `public/assets/vendor/bootstrap-icons/`, `public/assets/vendor/boxicons/`, `public/assets/vendor/glightbox/`, `public/assets/vendor/swiper/`, `public/assets/vendor/remixicon/`.
+7. Eliminar `public/assets/vendor/bootstrap/`, `public/assets/vendor/bootstrap-icons/`, `public/assets/vendor/boxicons/`, `public/assets/vendor/swiper/`, `public/assets/vendor/remixicon/`. **Mantener** `public/assets/vendor/glightbox/` (requerido por suplementos).
 8. Eliminar `public/assets/css/style.css` y `public/assets/js/main.js`.
 9. `npm run build` + `npm run preview`: verificar consola limpia (sin 404 de assets, sin ReferenceError).
 10. Verificar las 6 rutas:
@@ -115,7 +116,8 @@ export const faqItems: FAQItem[] = [
 - [ ] La primera pregunta está abierta por defecto.
 - [ ] `/faq` redirige a `/preguntas`.
 - [ ] Componentes obsoletos eliminados (`FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`).
-- [ ] `public/assets/vendor/` sin Bootstrap/Boxicons/GLightbox/Swiper/remixicon.
+- [ ] `public/assets/vendor/` sin Bootstrap/Boxicons/Swiper/remixicon.
+- [ ] GLightbox se mantiene en `public/assets/vendor/glightbox/`.
 - [ ] `public/assets/css/style.css` y `public/assets/js/main.js` eliminados.
 - [ ] Las 6 rutas cargan sin errores de consola.
 - [ ] El `<details>` funciona sin JavaScript (nativo del navegador).
@@ -127,7 +129,8 @@ export const faqItems: FAQItem[] = [
 - **Sí:** redirect `/faq` → `/preguntas` — el usuario pidió mantener la URL vieja.
 - **Sí:** eliminar todos los vendors de `public/assets/` — el usuario confirmó que hay que eliminarlos.
 - **Sí:** eliminar componentes obsoletos aquí (no antes) — aseguran que las páginas viejas los consumen antes de borrarlos.
-- **No:** mantener Bootstrap, Boxicons, Swiper, GLightbox — el usuario confirmó que hay que eliminarlos.
+- **Sí:** mantener GLightbox — se usa para la funcionalidad de lightbox en suplementos (acordado en SPEC 09 y SPEC 11).
+- **No:** mantener Bootstrap, Boxicons, Swiper — el usuario confirmó que hay que eliminarlos.
 - **No:** migrar el contenido del FAQ — las 9 preguntas son las mismas, con textos ajustados al new_design.
 
 ## What is **not** in this spec
