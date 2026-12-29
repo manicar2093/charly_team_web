@@ -15,6 +15,9 @@ El index es la landing page del sitio. Con el nuevo diseño de Tailwind, necesit
 
 - `src/pages/index.astro`: reescritura completa siguiendo `new_design/index.html`.
 - `src/data/services.ts`: reducir a 5 servicios (sin iconos boxicon). Añadir `serviceCtas` array con 3 objetos.
+- `src/styles/global.css`: añadir `--color-panel-border: #3a241b` al bloque `@theme`.
+- `src/pages/recomendados.astro` → `src/pages/expertos.astro`: renombrar archivo.
+- `astro.config.mjs`: añadir redirección `/recomendados` → `/expertos`.
 - `src/components/ServiceCard.astro`: nuevo. Props: `title`, `description`. Panel con borde + h3 + p.
 - `src/components/SuccessStoryCard.astro`: nuevo. Props: `imgSrc`, `memberInfo`. Panel con imagen + texto itálico.
 
@@ -74,24 +77,25 @@ export interface ServiceCta {
 export const serviceCtas: ServiceCta[] = [
   { text: "Ver suplementos", href: "/suplementos" },
   { text: "Ver ropa", href: "/ropa" },
-  { text: "Ver expertos", href: "/recomendados" },
+  { text: "Ver expertos", href: "/expertos" },
 ];
 ```
 
 ## Implementation plan
 
 1. Actualizar `services.ts`: eliminar los 3 servicios extras + el campo `icon` boxicon. Añadir `serviceCtas` con 3 objetos. Build verde.
-2. Crear `ServiceCard.astro`: panel con borde `border-[#3a241b]` + `bg-panel`, h3 con `font-disp font-black italic uppercase` + p.
-3. Crear `SuccessStoryCard.astro`: panel con borde + imagen (aspect-4/5 en mobile, aspect en desktop) + p itálico.
-4. Reescribir `index.astro` completo siguiendo el new_design:
-   - **Hero:** logo.png + h1 "Conoce tu **potencial**" (con gradiente) + subtítulo + 2 botones (Servicios → `#servicios`, Expertos → `/recomendados`) + `charly-hero.png` con animación `d:animate-entra`.
+2. Renombrar `src/pages/recomendados.astro` → `src/pages/expertos.astro`. Añadir redirección `/recomendados` → `/expertos` en `astro.config.mjs` (campo `redirects: { '/recomendados': '/expertos' }`). Build verde.
+3. Añadir `--color-panel-border: #3a241b` al `@theme` en `global.css`. Crear `ServiceCard.astro`: panel con borde `border-panel-border` + `bg-panel`, h3 con `font-disp font-black italic uppercase` + p.
+4. Crear `SuccessStoryCard.astro`: panel con borde + imagen (aspect-4/5 en mobile, aspect en desktop) + p itálico.
+5. Reescribir `index.astro` completo siguiendo el new_design:
+   - **Hero:** logo.png + h1 "Conoce tu **potencial**" (con gradiente) + subtítulo + 2 botones (Servicios → `#servicios`, Expertos → `/expertos`) + `charly-hero.png` con animación `d:animate-entra`.
    - **Banda decorativa:** div con gradiente 90deg fire→hot.
    - **Historias de éxito:** `SectionTitle` "Historias de éxito" + las 15 stories de `successStoriesSliceItems` en scroll horizontal (mobile) / grid (desktop).
    - **Productos y servicios:** `SectionTitle` "Productos y servicios" + grid de 5 `ServiceCard` + 3 `Button` de `serviceCtas` (Ver suplementos, Ver ropa, Ver expertos).
    - **Bio Charly Campos:** grid con `charly.jpg` + **texto completo actual** (3 párrafos + credenciales completas, NO el resumen del new_design).
    - **Banner "#CharlyTeam":** fondo con imagen (`assets/img/celebrities/celebrity_59.jpg`) + overlay oscuro + h2 con "#CharlyTeam" en gradiente + subtítulo completo actual.
    - **Siempre con nosotros:** 6 fotos (`celebritySlidirImages` del 1 al 6) + `Button` "Ver a Los Famosos" (→ `/famosos`).
-5. `npm run build` + `npm run preview`: verificar que todas las secciones renderizan correctamente.
+6. `npm run build` + `npm run preview`: verificar que todas las secciones renderizan correctamente y que `/recomendados` redirige a `/expertos`.
 
 ## Acceptance criteria
 
@@ -106,6 +110,7 @@ export const serviceCtas: ServiceCta[] = [
 - [ ] Galería 6 fotos + botón "Ver a Los Famosos".
 - [ ] Todos los botones usan `Button.astro`.
 - [ ] `ServiceCard.astro` y `SuccessStoryCard.astro` son reutilizables.
+- [ ] `/recomendados` redirige a `/expertos`.
 
 ## Decisions
 
@@ -114,6 +119,7 @@ export const serviceCtas: ServiceCta[] = [
 - **Sí:** `serviceCtas` como array separado — son CTAs del equipo de servicios.
 - **Sí:** usar `charly-hero.png` del new_design.
 - **Sí:** usar `celebrity_59.jpg` como fondo del banner "Somos #CharlyTeam" (imagen existente en assets).
+- **Sí:** renombrar ruta `/recomendados` → `/expertos` — coherencia con el nuevo título "Expertos" que se usa en el diseño.
 - **No:** Swiper para el carrusel — CSS scroll-snap nativo.
 - **No:** lightbox (sin GLightbox).
 - **No:** mantener el campo `icon` en `services.ts` — sin Boxicons.
