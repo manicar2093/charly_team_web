@@ -1,8 +1,9 @@
 ---
-import Header from "../components/Header.astro";
-import PageHero from "../components/PageHero.astro";
-import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
+import TopNav from "../components/TopNav.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Footer from "../components/Footer.astro";
+import BottomNav from "../components/BottomNav.astro";
 import { assetPath } from "../utils/assetPath";
 
 interface Props {
@@ -14,26 +15,17 @@ interface Props {
 const { title, subtitle, headTitle = `${title} | #CharlyTeam` } = Astro.props;
 ---
 
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es" class="scroll-smooth scheme-dark">
   <Head title={headTitle} />
-
-  <body>
-    <Header />
-    <PageHero title={title} subtitle={subtitle} />
-    <main id="main">
-        <slot/>
+  <body class="flex min-h-screen flex-col bg-bg font-body text-base leading-[1.55] text-ink">
+    <TopNav />
+    <PageHeader {title} {subtitle} />
+    <main class="flex-1">
+      <slot />
     </main>
-    <!-- End #main -->
-    <a
-      href="#"
-      class="back-to-top d-flex align-items-center justify-content-center"
-      ><i class="bi bi-arrow-up-short"></i></a
-    >
     <Footer />
-    <script is:inline src={assetPath("assets/vendor/bootstrap/js/bootstrap.bundle.min.js")}/>
-    <script is:inline src={assetPath("assets/vendor/glightbox/js/glightbox.min.js")}/>
-    <script is:inline src={assetPath("assets/vendor/swiper/swiper-bundle.min.js")}/>
-    <script is:inline src={assetPath("assets/js/main.js")}/>
+    <BottomNav />
+    <script is:inline src={assetPath("assets/vendor/glightbox/js/glightbox.min.js")} />
   </body>
 </html>
