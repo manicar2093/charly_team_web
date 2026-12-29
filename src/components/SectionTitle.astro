@@ -1,23 +1,11 @@
 ---
 interface Props {
-    title: string
-    onBlue?: string | null
-    subtitle?: string | null
-    paragraph?: string | null
+  title: string;
 }
 
-const {title, onBlue, subtitle, paragraph} = Astro.props;
+const { title } = Astro.props;
 ---
 
-<div class="section-title">
-    <h2>
-        {title}
-    </h2>
-    <h3>{subtitle}
-    {onBlue && (
-        <span>{onBlue}</span>
-    )}</h3>
-    {paragraph && (
-        <p>{paragraph}</p>
-    )}
-</div>
+<h2 class="font-disp font-black italic uppercase leading-[.95] text-balance mb-5 text-[clamp(34px,7vw,54px)] after:mt-2 after:block after:h-[7px] after:w-[150px] after:-skew-x-[35deg] after:bg-linear-to-r after:from-fire after:to-transparent after:content-['']">
+  {title}
+</h2>
