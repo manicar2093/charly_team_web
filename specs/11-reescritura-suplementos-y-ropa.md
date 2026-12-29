@@ -1,6 +1,6 @@
 # SPEC 11 — Reescritura de suplementos y ropa
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 09
 > **Date:** 2025-12-28
 > **Objective:** Reescribir `suplementos.astro` y `ropa.astro` con Tailwind siguiendo el nuevo diseño: grid de productos con imágenes de assets y títulos del new_design.
@@ -85,14 +85,14 @@ export const officialClothes: OfficialCloth[] = [
 
 ## Acceptance criteria
 
-- [ ] `npm run build` sin errores.
-- [ ] Las 4 imágenes nuevas están en `public/assets/img/official_clothes/` con nombres descriptivos.
-- [ ] `officialClothes.ts` tiene 4 entradas (las nuevas imágenes de ropa).
-- [ ] Carpeta `new_clothes_pics/` eliminada.
-- [ ] `supplementProducts.ts` mantiene 6 productos con `{ imgFrontSrc, imgBackSrc, imgAlt, title }` y títulos del new_design.
-- [ ] Suplementos muestra grid con imagen front + título por producto.
-- [ ] Clic en producto abre lightbox con imagen back (GLightbox).
-- [ ] Ropa muestra grid con las 4 imágenes nuevas de assets.
+- [x] `npm run build` sin errores.
+- [x] Las 4 imágenes nuevas están en `public/assets/img/official_clothes/` con nombres descriptivos.
+- [x] `officialClothes.ts` tiene 4 entradas (las nuevas imágenes de ropa).
+- [x] Carpeta `new_clothes_pics/` eliminada.
+- [x] `supplementProducts.ts` mantiene 6 productos con `{ imgFrontSrc, imgBackSrc, imgAlt, title }` y títulos del new_design.
+- [x] Suplementos muestra grid con imagen front + título por producto.
+- [x] Clic en producto abre lightbox con imagen back (GLightbox).
+- [x] Ropa muestra grid con las 4 imágenes nuevas de assets.
 
 ## Decisions
 
