@@ -26,13 +26,12 @@ El nuevo diseño abandona Bootstrap + Boxicons + Swiper a favor de Tailwind CSS 
 - `src/components/PageHeader.astro`: nuevo. Hero de páginas internas. Fondo radial gradient + h1 rotado + subtítulo script en fire. Props: `title`, `subtitle`.
 - `src/components/SectionTitle.astro`: reescrito. `<h2>` con `after:` pseudo-element (barra de gradiente fire→transparent, skew).
 - Copiar 3 imágenes: `new_design/img/logo.png` → `public/assets/img/logo.png`; `new_design/img/charly-hero.png` → `public/assets/img/charly-hero.png`; `new_design/img/charly.jpg` → `public/assets/img/charly.jpg`.
-- Eliminar `Hero.astro` y `PageHero.astro`.
 
 **Out of scope (for future specs):**
 
 - Reescritura de páginas individuales (SPEC 10–13).
 - Limpieza de `public/assets/vendor/` (SPEC 13).
-- Eliminación de `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro` (SPEC 13).
+- Eliminación de `Hero.astro`, `PageHero.astro`, `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro` (SPEC 13).
 
 ## Regla de ejecución obligatoria
 
@@ -80,8 +79,7 @@ No introduce estructuras de datos nuevas. Solo configuración de Tailwind:
 9. Reescribir `Layout.astro` (global.css + TopNav + BottomNav + Footer, con script `is:inline` de GLightbox, sin Bootstrap/Swiper/main.js).
 10. Reescribir `PageLayout.astro` (PageHeader + slot).
 11. Copiar 3 imágenes a `public/assets/img/`.
-12. Eliminar `Hero.astro` y `PageHero.astro`.
-13. `npm run build` + `npm run preview`: verificar shell completo.
+12. `npm run build` + `npm run preview`: verificar shell completo.
 
 ## Acceptance criteria
 
@@ -97,7 +95,6 @@ No introduce estructuras de datos nuevas. Solo configuración de Tailwind:
 - [ ] `SectionTitle.astro`: h2 con barra gradiente.
 - [ ] `Head.astro`: sin Bootstrap/Boxicons/Swiper. Se mantiene CSS de GLightbox.
 - [ ] `Layout.astro`: sin scripts is:inline de Bootstrap/Swiper/main.js. Se mantiene GLightbox.
-- [ ] `Hero.astro` y `PageHero.astro` eliminados.
 - [ ] `assetPath.ts` y `basePath.ts` sin cambios.
 
 ## Decisions
@@ -116,4 +113,4 @@ No introduce estructuras de datos nuevas. Solo configuración de Tailwind:
 
 - Reescritura de páginas individuales (SPEC 10–13).
 - Eliminación de assets de Bootstrap/Boxicons/Swiper/GLightbox en `public/assets/` (SPEC 13).
-- Eliminación de `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro` (SPEC 13).
+- Eliminación de `Hero.astro`, `PageHero.astro`, `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro` (SPEC 13).
