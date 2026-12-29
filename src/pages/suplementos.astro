@@ -1,30 +1,36 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
-
+import SectionTitle from "../components/SectionTitle.astro";
 import { supplementProducts } from "../data/supplementProducts";
 import { assetPath } from "../utils/assetPath";
 ---
 
 <PageLayout
     title="Suplementos"
-    subtitle="Suplementos de la marca de la casa: ¡LifePro Supplements!"
+    subtitle="LifePro Supplements, la marca de la casa"
+    headTitle="Suplementos | #CharlyTeam"
 >
-    <section id="supplement-products" class="supplement-products">
-        <div class="container">
-            <div class="row row-cols-1 g-4">
+    <section class="py-7.5 d:py-10">
+        <div class="mx-auto max-w-content px-container">
+            <SectionTitle title="La línea" />
+            <div class="grid grid-cols-1 gap-3.5 d:grid-cols-2 d:gap-4">
                 {
                     supplementProducts.map((product) => (
-                            <a
-                                    class="portfolio-lightbox"
-                                    data-gallery="supplement-products-gallery"
-                                    title={product.title}
-                                    href={assetPath(product.imgBackSrc)}
-                            >
-                                    <img class="img-fluid" src={assetPath(product.imgFrontSrc)} alt={product.imgAlt} />
-                                    <span class="supplement-products-hint">
-                                            <i class="bi bi-zoom-in"></i> Ver información
-                                    </span>
-                            </a>
+                        <a
+                            class="portfolio-lightbox group block"
+                            data-gallery="supplement-products-gallery"
+                            title={product.title}
+                            href={assetPath(product.imgBackSrc)}
+                        >
+                            <img
+                                class="w-full object-contain"
+                                src={assetPath(product.imgFrontSrc)}
+                                alt={product.imgAlt}
+                            />
+                            <h3 class="mt-2 font-disp font-black italic uppercase text-[clamp(18px,3.5vw,24px)] leading-tight text-center">
+                                {product.title}
+                            </h3>
+                        </a>
                     ))
                 }
             </div>
