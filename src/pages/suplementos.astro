@@ -37,3 +37,11 @@ import { assetPath } from "../utils/assetPath";
         </div>
     </section>
 </PageLayout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.GLightbox) {
+      window.GLightbox({ selector: '.portfolio-lightbox' });
+    }
+  });
+</script>
