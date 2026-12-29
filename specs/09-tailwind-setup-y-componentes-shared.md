@@ -1,6 +1,6 @@
 # SPEC 09 — Tailwind v4 setup y componentes compartidos del nuevo diseño
 
-> **Status:** Aprobado
+> **Status:** Implemented
 > **Depends on:** SPEC 08 (migración a Astro 7 completa)
 > **Date:** 2025-12-28
 > **Objective:** Instalar Tailwind CSS v4 via `npx astro add tailwind`, definir el tema (colores, fuentes, breakpoint `d`), reescribir los layouts y componentes compartidos (TopNav, BottomNav, Footer, PageHeader, Button, SectionTitle, Head) con Tailwind, y copiar las 3 imágenes nuevas del nuevo diseño.
@@ -83,19 +83,19 @@ No introduce estructuras de datos nuevas. Solo configuración de Tailwind:
 
 ## Acceptance criteria
 
-- [ ] `npm run build` sin errores.
-- [ ] Tailwind v4 instalado via `astro add tailwind` (`@tailwindcss/vite` en devDependencies, plugin registrado en `astro.config.mjs`).
-- [ ] `src/styles/global.css` existe con `@import "tailwindcss"` y `@theme` con los 7 colores, 3 fuentes, breakpoint `d`.
-- [ ] 3 imágenes nuevas en `public/assets/img/`.
-- [ ] `Button.astro` funciona en ambos variants.
-- [ ] `TopNav.astro`: 6 enlaces, visible en desktop, `aria-current` correcto.
-- [ ] `BottomNav.astro`: 6 iconos SVG, sticky bottom, visible en mobile.
-- [ ] `Footer.astro`: logo + redes sociales.
-- [ ] `PageHeader.astro`: h1 rotado + subtítulo script.
-- [ ] `SectionTitle.astro`: h2 con barra gradiente.
-- [ ] `Head.astro`: sin Bootstrap/Boxicons/Swiper. Se mantiene CSS de GLightbox.
-- [ ] `Layout.astro`: sin scripts is:inline de Bootstrap/Swiper/main.js. Se mantiene GLightbox.
-- [ ] `assetPath.ts` y `basePath.ts` sin cambios.
+- [x] `npm run build` sin errores.
+- [x] Tailwind v4 instalado via `astro add tailwind` (`@tailwindcss/vite` en devDependencies, plugin registrado en `astro.config.mjs`).
+- [x] `src/styles/global.css` existe con `@import "tailwindcss"` y `@theme` con los 7 colores, 3 fuentes, breakpoint `d`.
+- [x] 3 imágenes nuevas en `public/assets/img/`.
+- [x] `Button.astro` funciona en ambos variants.
+- [x] `TopNav.astro`: 6 enlaces, visible en desktop, `aria-current` correcto.
+- [x] `BottomNav.astro`: 6 iconos SVG, sticky bottom, visible en mobile.
+- [x] `Footer.astro`: logo + redes sociales.
+- [x] `PageHeader.astro`: h1 rotado + subtítulo script.
+- [x] `SectionTitle.astro`: h2 con barra gradiente.
+- [x] `Head.astro`: sin Bootstrap/Boxicons/Swiper. Se mantiene CSS de GLightbox.
+- [x] `Layout.astro`: sin scripts is:inline de Bootstrap/Swiper/main.js. Se mantiene GLightbox.
+- [x] `assetPath.ts` y `basePath.ts` sin cambios.
 
 ## Decisions
 
