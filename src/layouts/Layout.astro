@@ -1,32 +1,22 @@
 ---
-import '../styles/global.css';
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import Footer from "../components/Footer.astro";
+import "../styles/global.css";
 import Head from "../components/Head.astro";
+import TopNav from "../components/TopNav.astro";
+import BottomNav from "../components/BottomNav.astro";
+import Footer from "../components/Footer.astro";
 import { assetPath } from "../utils/assetPath";
 ---
 
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es" class="scroll-smooth scheme-dark">
   <Head />
-
-  <body>
-    <Header />
-    <Hero />
-    <main id="main">
-        <slot/>
+  <body class="flex min-h-screen flex-col bg-bg font-body text-base leading-[1.55] text-ink">
+    <TopNav />
+    <main class="flex-1">
+      <slot />
     </main>
-    <!-- End #main -->
-    <a
-      href="#"
-      class="back-to-top d-flex align-items-center justify-content-center"
-      ><i class="bi bi-arrow-up-short"></i></a
-    >
     <Footer />
-    <script is:inline src={assetPath("assets/vendor/bootstrap/js/bootstrap.bundle.min.js")}/>
-    <script is:inline src={assetPath("assets/vendor/glightbox/js/glightbox.min.js")}/>
-    <script is:inline src={assetPath("assets/vendor/swiper/swiper-bundle.min.js")}/>
-    <script is:inline src={assetPath("assets/js/main.js")}/>
+    <BottomNav />
+    <script is:inline src={assetPath("assets/vendor/glightbox/js/glightbox.min.js")} />
   </body>
 </html>
