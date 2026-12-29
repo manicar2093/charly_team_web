@@ -14,7 +14,7 @@ import { assetPath } from "../utils/assetPath";
 <Layout>
     <!-- Hero -->
     <section class="relative overflow-hidden bg-[radial-gradient(70%_60%_at_80%_40%,rgba(255,74,13,.42),transparent_70%)] pt-[18px] pb-9 d:pt-6">
-        <div class="mx-auto max-w-[1040px] px-[18px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-[18px] *:min-w-0 d:gap-7">
+        <div class="mx-auto max-w-content px-container grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-container *:min-w-0 d:gap-7">
             <div>
                 <img class="mx-auto mb-1.5 w-[min(70%,240px)] d:mx-0 d:mb-0 d:w-[150px]" src={assetPath("assets/img/logo.png")} alt="#CharlyTeam">
                 <h1 class="font-disp font-black italic uppercase leading-[.95] text-balance mt-2.5 mb-3 -rotate-4 text-[13vw] d:mt-3.5 d:mb-4 d:text-[clamp(54px,11vw,112px)]">
@@ -34,8 +34,8 @@ import { assetPath } from "../utils/assetPath";
     <div class="h-2.5 -rotate-2 bg-[linear-gradient(90deg,transparent,var(--color-fire)_30%,var(--color-hot),transparent)]"></div>
 
     <!-- Historias de éxito -->
-    <section class="py-[30px] d:py-10">
-        <div class="mx-auto max-w-[1040px] px-[18px]">
+    <section class="py-7.5 d:py-10">
+        <div class="mx-auto max-w-content px-container">
             <SectionTitle title="Historias de éxito" />
             <div class="flex snap-x snap-mandatory overflow-x-auto pb-2.5 *:min-w-0 *:shrink-0 *:grow-0 *:snap-start d:grid d:overflow-visible d:pb-0 gap-3 *:basis-[80%] d:grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] d:gap-3.5">
                 {
@@ -48,8 +48,8 @@ import { assetPath } from "../utils/assetPath";
     </section>
 
     <!-- Productos y servicios -->
-    <section id="servicios" class="py-[30px] d:py-10">
-        <div class="mx-auto max-w-[1040px] px-[18px]">
+    <section id="servicios" class="py-7.5 d:py-10">
+        <div class="mx-auto max-w-content px-container">
             <SectionTitle title="Productos y servicios" />
             <div class="flex snap-x snap-mandatory overflow-x-auto pb-2.5 *:min-w-0 *:shrink-0 *:grow-0 *:snap-start d:grid d:overflow-visible d:pb-0 gap-3 *:basis-[80%] d:grid-cols-[repeat(auto-fit,minmax(230px,1fr))] d:gap-3.5">
                 {
@@ -69,10 +69,10 @@ import { assetPath } from "../utils/assetPath";
     </section>
 
     <!-- Bio Charly Campos -->
-    <section class="py-[30px] d:py-10">
-        <div class="mx-auto max-w-[1040px] px-[18px]">
+    <section class="py-7.5 d:py-10">
+        <div class="mx-auto max-w-content px-container">
             <SectionTitle title="Charly Campos" />
-            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-[18px] *:min-w-0 d:gap-7">
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-container *:min-w-0 d:gap-7">
                 <img class="w-full" src={assetPath("assets/img/charly.jpg")} alt="Charly Campos">
                 <div>
                     <p>
@@ -95,7 +95,7 @@ import { assetPath } from "../utils/assetPath";
 
     <!-- Banner #CharlyTeam -->
     <section class="border-y-3 border-fire py-16 text-center bg-cover bg-center" style={`background-image: linear-gradient(rgba(11,10,10,.72),rgba(11,10,10,.82)),url(${assetPath("assets/img/celebrities/celebrity_59.jpg")});`}>
-        <div class="mx-auto max-w-[1040px] px-[18px]">
+        <div class="mx-auto max-w-content px-container">
             <h2 class="font-disp font-black italic uppercase leading-[.95] text-balance mb-4 text-[clamp(36px,8vw,60px)]">
                 Somos <span class="bg-linear-to-b from-hot via-fire via-55% to-ember bg-clip-text pr-[.1em] text-transparent">#CharlyTeam</span>
             </h2>
@@ -106,8 +106,8 @@ import { assetPath } from "../utils/assetPath";
     </section>
 
     <!-- Siempre con nosotros -->
-    <section class="py-[30px] d:py-10">
-        <div class="mx-auto max-w-[1040px] px-[18px]">
+    <section class="py-7.5 d:py-10">
+        <div class="mx-auto max-w-content px-container">
             <SectionTitle title="Siempre con nosotros" />
             <div class="flex snap-x snap-mandatory overflow-x-auto pb-2.5 *:min-w-0 *:shrink-0 *:grow-0 *:snap-start d:grid d:overflow-visible d:pb-0 gap-3 *:basis-[58%] d:gap-1.5 d:grid-cols-[repeat(auto-fill,minmax(150px,1fr))]">
                 {
