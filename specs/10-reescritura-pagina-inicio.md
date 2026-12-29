@@ -33,6 +33,22 @@ El index es la landing page del sitio. Con el nuevo diseño de Tailwind, necesit
 4. No asumir, no acelerar, no saltar pasos aunque parezcan triviales.
 5. Si el usuario pide ajustes, aplicarlos antes de avanzar.
 
+## Regla de preservación de contenido
+
+**Todo el texto existente del sitio debe mantenerse completo en el nuevo diseño.** El new_design tiene textos abreviados o parciales, pero **NO** se deben usar como fuente de contenido textual. La fuente de verdad para textos es el sitio actual.
+
+**Secciones críticas donde aplicar esta regla:**
+
+- **Bio Charly Campos:** El texto actual es extenso (3 párrafos + credenciales completas: "Al igual que tú yo amo mi vida y cuido mi salud. Me gusta el deporte y el estilo de vida en torno a él. Desde que comencé este proyecto la actividad física y la buena alimentación han sido mis motores..." + SEP/CONADE/RENADEP/ITPF + CedProf 14610 + Licenciatura + Matrícula). El new_design muestra un resumen corto. **Usar el texto completo del actual** (`index.astro` líneas 31–58).
+
+- **Banner #CharlyTeam:** El subtítulo itálico debe ser el completo actual: "Somos un equipo que nos gusta la actividad física, la buena alimentación que no deja de luchar por alcanzar sus sueños. Podemos caernos pero también sabemos levantarnos y vivir con pasión día a día."
+
+- **Historias de éxito:** Los textos `memberInfo` vienen de `successStoriesSliceItems` (no cambiarlos).
+
+- **Servicios:** Las descripciones pueden ajustarse levemente al estilo del new_design (sin "¡" de exclamación al inicio/fin), pero el contenido informativo debe mantenerse.
+
+**Regla general:** Si un texto existe en el sitio actual, presérvalo. Si el new_design lo omite o abrevia, igual presérvalo. Solo usar textos del new_design cuando sean títulos o labels nuevos (como "La línea", "Tus dudas", etc.).
+
 ## Data model
 
 ```ts
@@ -72,8 +88,8 @@ export const serviceCtas: ServiceCta[] = [
    - **Banda decorativa:** div con gradiente 90deg fire→hot.
    - **Historias de éxito:** `SectionTitle` "Historias de éxito" + las 15 stories de `successStoriesSliceItems` en scroll horizontal (mobile) / grid (desktop).
    - **Productos y servicios:** `SectionTitle` "Productos y servicios" + grid de 5 `ServiceCard` + 3 `Button` de `serviceCtas` (Ver suplementos, Ver ropa, Ver expertos).
-   - **Bio Charly Campos:** grid con `charly.jpg` + texto + credenciales.
-   - **Banner "#CharlyTeam":** fondo con imagen (`assets/img/celebrities/celebrity_59.jpg`) + overlay oscuro + h2 con "#CharlyTeam" en gradiente.
+   - **Bio Charly Campos:** grid con `charly.jpg` + **texto completo actual** (3 párrafos + credenciales completas, NO el resumen del new_design).
+   - **Banner "#CharlyTeam":** fondo con imagen (`assets/img/celebrities/celebrity_59.jpg`) + overlay oscuro + h2 con "#CharlyTeam" en gradiente + subtítulo completo actual.
    - **Siempre con nosotros:** 6 fotos (`celebritySlidirImages` del 1 al 6) + `Button` "Ver a Los Famosos" (→ `/famosos`).
 5. `npm run build` + `npm run preview`: verificar que todas las secciones renderizan correctamente.
 
@@ -84,7 +100,8 @@ export const serviceCtas: ServiceCta[] = [
 - [ ] Hero con logo.png, h1 con "potencial" en gradiente, `charly-hero.png` con animación `d:animate-entra`.
 - [ ] 15 historias en scroll horizontal (mobile) / grid (desktop).
 - [ ] 5 servicios + 3 botones CTA (Ver suplementos, Ver ropa, Ver expertos).
-- [ ] Bio con `charly.jpg` + credenciales.
+- [ ] Bio Charly Campos incluye el texto completo actual (3 párrafos + credenciales), no el resumen del new_design.
+- [ ] Banner "#CharlyTeam" incluye el subtítulo completo actual.
 - [ ] Banner "#CharlyTeam" con imagen de fondo y overlay.
 - [ ] Galería 6 fotos + botón "Ver a Los Famosos".
 - [ ] Todos los botones usan `Button.astro`.
