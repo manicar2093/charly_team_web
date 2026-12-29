@@ -1,6 +1,6 @@
 # SPEC 09 — Tailwind v4 setup y componentes compartidos del nuevo diseño
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** SPEC 08 (migración a Astro 7 completa)
 > **Date:** 2025-12-28
 > **Objective:** Instalar Tailwind CSS v4 via `npx astro add tailwind`, definir el tema (colores, fuentes, breakpoint `d`), reescribir los layouts y componentes compartidos (TopNav, BottomNav, Footer, PageHeader, Button, SectionTitle, Head) con Tailwind, y copiar las 3 imágenes nuevas del nuevo diseño.
