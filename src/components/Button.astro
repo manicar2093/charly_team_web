@@ -1,0 +1,51 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary";
+  skew?: boolean;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  skew = true,
+  target,
+  rel,
+  ariaLabel,
+} = Astro.props;
+
+const baseClasses =
+  "inline-flex min-h-12 items-center justify-center px-6 py-[11px] font-disp text-xl font-black italic uppercase text-white d:min-h-0";
+
+const skewClass = skew ? "-skew-x-[7deg]" : "";
+
+const variantClasses =
+  variant === "primary"
+    ? "bg-linear-to-r from-ember to-fire"
+    : "inset-ring-2 inset-ring-fire";
+
+const classes = [baseClasses, skewClass, variantClasses]
+  .filter(Boolean)
+  .join(" ");
+
+const props = {
+  class: classes,
+  href,
+  target,
+  rel,
+  "aria-label": ariaLabel,
+};
+---
+
+{href ? (
+  <a {...props}>
+    <slot />
+  </a>
+) : (
+  <button type="button" class={classes} aria-label={ariaLabel}>
+    <slot />
+  </button>
+)}
