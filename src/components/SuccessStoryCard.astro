@@ -1,0 +1,21 @@
+---
+import { assetPath } from "../utils/assetPath";
+
+interface Props {
+	imgSrc: string;
+	memberInfo: string;
+}
+
+const { imgSrc, memberInfo } = Astro.props;
+---
+
+<div class="border border-panel-border bg-panel">
+	<img
+		src={assetPath(imgSrc)}
+		alt=""
+		class="w-full object-cover aspect-4/5 d:aspect-auto"
+	/>
+	<p class="p-5 font-body text-base italic leading-relaxed text-muted">
+		{memberInfo}
+	</p>
+</div>
