@@ -17,7 +17,7 @@ Este es el spec final de la migración de diseño. Después de que SPEC 09–12 
 - `src/pages/faq.astro`: reemplazar con redirección a `/preguntas` (meta refresh HTML, como fallback si `redirects` de Astro no lo cubre).
 - `src/data/faq.ts`: nuevo archivo con las 9 preguntas/respuestas.
 - `src/components/FAQItem.astro`: nuevo componente que renderiza un `<details>` con `<summary>` + contenido.
-- Eliminar componentes obsoletos: `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`.
+- Eliminar componentes obsoletos: `Header.astro`, `Hero.astro`, `PageHero.astro`, `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`.
 - Eliminar `public/assets/vendor/`: bootstrap/, bootstrap-icons/, boxicons/, swiper/, remixicon/.
 - **Mantener** `public/assets/vendor/glightbox/` (se usa en suplementos).
 - Eliminar `public/assets/css/style.css` y `public/assets/js/main.js` (CSS y JS del template Tempo).
@@ -94,7 +94,7 @@ export const faqItems: FAQItem[] = [
 3. Crear `src/pages/preguntas.astro`: PageLayout con title "Preguntas frecuentes" + subtitle "Entrenamiento, nutrición y suplementación" + `SectionTitle` "Tus dudas" + map de `faqItems` a `FAQItem`. La primera pregunta tiene `openByDefault: true`.
 4. Reemplazar `src/pages/faq.astro` con un redirect HTML (meta refresh a `/preguntas`).
 5. Verificar `astro.config.mjs` tiene `redirects: { '/faq': '/preguntas' }` (añadido en SPEC 12 como configuración). Si no, añadirlo.
-6. Eliminar componentes obsoletos: `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`. Build verde (ninguna página los importa ya).
+6. Eliminar componentes obsoletos: `Header.astro`, `Hero.astro`, `PageHero.astro`, `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`. Build verde (ninguna página los importa ya).
 7. Eliminar `public/assets/vendor/bootstrap/`, `public/assets/vendor/bootstrap-icons/`, `public/assets/vendor/boxicons/`, `public/assets/vendor/swiper/`, `public/assets/vendor/remixicon/`. **Mantener** `public/assets/vendor/glightbox/` (requerido por suplementos).
 8. Eliminar `public/assets/css/style.css` y `public/assets/js/main.js`.
 9. `npm run build` + `npm run preview`: verificar consola limpia (sin 404 de assets, sin ReferenceError).
@@ -115,7 +115,7 @@ export const faqItems: FAQItem[] = [
 - [ ] `preguntas.astro` muestra todas las preguntas en acordeón.
 - [ ] La primera pregunta está abierta por defecto.
 - [ ] `/faq` redirige a `/preguntas`.
-- [ ] Componentes obsoletos eliminados (`FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`).
+- [ ] Componentes obsoletos eliminados (`Header.astro`, `Hero.astro`, `PageHero.astro`, `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`).
 - [ ] `public/assets/vendor/` sin Bootstrap/Boxicons/Swiper/remixicon.
 - [ ] GLightbox se mantiene en `public/assets/vendor/glightbox/`.
 - [ ] `public/assets/css/style.css` y `public/assets/js/main.js` eliminados.
