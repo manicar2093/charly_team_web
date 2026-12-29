@@ -1,6 +1,6 @@
 # SPEC 10 — Reescritura de la página de inicio
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** SPEC 09
 > **Date:** 2025-12-28
 > **Objective:** Reescribir `index.astro` con Tailwind siguiendo el nuevo diseño: hero, historias de éxito (las 15 en scroll horizontal / grid), servicios (5) + CTAs (3), bio de Charly, banner #CharlyTeam, galería del equipo + botón a Famosos.
