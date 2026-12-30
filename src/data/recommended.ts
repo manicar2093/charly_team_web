@@ -1,7 +1,7 @@
 export interface SocialLink {
-    icon: string; // clase boxicon, p.ej. "bx bxl-instagram"
-    network: string; // etiqueta para aria-label, p.ej. "Instagram"
-    url: string; // perfil absoluto, p.ej. "https://www.instagram.com/..."
+    type: string;    // "whatsapp" | "instagram" | "tiktok" | etc.
+    label: string;   // "WhatsApp" | "Instagram"
+    url: string;
 }
 
 export interface Recommended {
@@ -17,12 +17,12 @@ export const recommended: Recommended[] = [
     {
         name: "Mariana Tuma",
         role: "Psicóloga · Terapia en línea",
-        description:
-            "Espacio confidencial y profesional para acompañarte, entenderte y encontrar equilibrio. Te acompaño en: ansiedad y depresión, estrés y crisis personales, migración, autoestima e identidad, duelos y relaciones de pareja.",
+        description: "Espacio confidencial y profesional para acompañarte en ansiedad y depresión, estrés y crisis personales, migración, autoestima e identidad, duelos y relaciones de pareja.",
         imgSrc: "assets/img/recomendados/recomendado_1.jpg",
         imgAlt: "Mariana Tuma",
         socials: [
-            { icon: "bx bxl-instagram", network: "Instagram", url: "https://www.instagram.com/marianatuma.psicologa" },
+            { type: "whatsapp", label: "WhatsApp", url: "https://wa.me/525579528335" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/marianatuma.psicologa" },
         ],
     },
 ];
