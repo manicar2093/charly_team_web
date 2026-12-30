@@ -4,7 +4,7 @@ import { navItems } from "../data/nav";
 const currentPath = Astro.url.pathname;
 ---
 
-<nav class="hidden d:flex items-center justify-center gap-1" aria-label="Navegación principal">
+<nav class="hidden d:flex items-center justify-center gap-1 bg-bg/95 backdrop-blur-sm border-b border-panel-border sticky top-0 z-50" aria-label="Navegación principal">
   {navItems.map((item) => {
     const isActive = item.match.some((m) => currentPath === m);
     return (
