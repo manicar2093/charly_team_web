@@ -14,16 +14,30 @@ import { assetPath } from "../utils/assetPath";
             <div class="grid grid-cols-2 gap-3.5 d:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] d:gap-4">
                 {
                     officialClothes.map((garment) => (
-                        <div class="border border-panel-border bg-panel">
-                            <img
-                                class="aspect-3/4 w-full object-cover"
-                                src={assetPath(garment.imgSrc)}
-                                alt={garment.imgAlt}
-                            />
-                        </div>
+                        <a
+                            class="portfolio-lightbox block"
+                            data-gallery="clothes-gallery"
+                            href={assetPath(garment.imgSrc)}
+                        >
+                            <div class="border border-panel-border bg-panel">
+                                <img
+                                    class="aspect-3/4 w-full object-cover"
+                                    src={assetPath(garment.imgSrc)}
+                                    alt={garment.imgAlt}
+                                />
+                            </div>
+                        </a>
                     ))
                 }
             </div>
         </div>
     </section>
 </PageLayout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.GLightbox) {
+      window.GLightbox({ selector: '.portfolio-lightbox' });
+    }
+  });
+</script>
