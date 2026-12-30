@@ -1,0 +1,26 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import { celebritySlidirImages } from "../data/celebritySliderImages";
+import { assetPath } from "../utils/assetPath";
+---
+
+<PageLayout
+    title="Los Famosos"
+    subtitle="Somos #CharlyTeam"
+>
+    <section class="py-section d:py-10">
+        <div class="mx-auto max-w-content px-container">
+            <SectionTitle title="Siempre con nosotros" />
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-1.5">
+                {celebritySlidirImages.map((celeb) => (
+                    <img
+                        src={assetPath(celeb.imgSrc)}
+                        class="aspect-4/5 w-full object-cover"
+                        alt={celeb.imgAlt || celeb.memberInfo || "Celebridad del equipo #CharlyTeam"}
+                    />
+                ))}
+            </div>
+        </div>
+    </section>
+</PageLayout>
