@@ -1,6 +1,6 @@
 # SPEC 12 — Reescritura de expertos + nueva página "Con los famosos"
 
-> **Status:** Aprobado
+> **Status:** Implemented
 > **Depends on:** SPEC 09, SPEC 10
 > **Date:** 2025-12-28
 > **Objective:** Reescribir `expertos.astro` (renombrado desde `recomendados.astro` en SPEC 10) con el nuevo diseño (tarjeta con imagen, bio, botones WhatsApp + Instagram con SVGs) y crear la nueva página `famosos.astro` (grid de fotos de celebridades).
@@ -77,13 +77,13 @@ export const recommended: Recommended[] = [
 
 ## Acceptance criteria
 
-- [ ] `npm run build` sin errores.
-- [ ] `recommended.ts` usa `type` en vez de `icon` (boxicon) en socials.
-- [ ] Expertos muestra tarjeta con imagen + nombre + role + bio + botones WhatsApp/Instagram con SVGs.
-- [ ] Famosos muestra grid de fotos de celebridades con todas las imágenes del data.
-- [ ] `/faq` redirige a `/preguntas` (meta refresh o Astro redirects).
-- [ ] `/recomendados` redirige a `/expertos` (ya configurado en SPEC 10).
-- [ ] BottomNav y TopNav incluyen el enlace "Famosos" apuntando a `/famosos`.
+- [x] `npm run build` sin errores.
+- [x] `recommended.ts` usa `type` en vez de `icon` (boxicon) en socials.
+- [x] Expertos muestra tarjeta con imagen + nombre + role + bio + botones WhatsApp/Instagram con SVGs.
+- [x] Famosos muestra grid de fotos de celebridades con todas las imágenes del data.
+- [x] `/faq` redirige a `/preguntas` (meta refresh o Astro redirects).
+- [x] `/recomendados` redirige a `/expertos` (ya configurado en SPEC 10).
+- [x] BottomNav y TopNav incluyen el enlace "Famosos" apuntando a `/famosos`.
 
 ## Decisions
 
