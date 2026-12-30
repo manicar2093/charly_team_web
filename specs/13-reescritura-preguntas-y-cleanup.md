@@ -1,6 +1,6 @@
 # SPEC 13 — Reescritura de preguntas + cleanup del diseño viejo
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** SPEC 09, SPEC 10, SPEC 11, SPEC 12
 > **Date:** 2025-12-28
 > **Objective:** Reescribir el FAQ como `preguntas.astro` con `<details>` nativos y contenido inline (sin data file ni `set:html`), eliminar todos los componentes obsoletos, y limpiar los assets de Bootstrap/Boxicons/Swiper del directorio `public/assets/`. GLightbox se mantiene para la funcionalidad de suplementos.
