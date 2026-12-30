@@ -1,12 +1,111 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
-import FAQ from "../components/FAQ.astro";
+import SectionTitle from "../components/SectionTitle.astro";
 ---
 
 <PageLayout
-  title="Preguntas Frecuentes"
-  subtitle="Resolvemos tus dudas sobre entrenamiento, nutrición y suplementación"
-  headTitle="F.A.Q | #CharlyTeam"
+    title="Preguntas frecuentes"
+    subtitle="Entrenamiento, nutrición y suplementación"
 >
-  <FAQ />
+    <section class="py-section d:py-10">
+        <div class="mx-auto max-w-content px-container">
+            <SectionTitle title="Tus dudas" />
+
+            <details class="group border-b border-[#3a2d28]" open>
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Dónde podemos contactarte?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    Podemos estar en contacto a través de redes sociales: TikTok, IG, Twitter y FB.
+                </div>
+            </details>
+
+            <details class="group border-b border-[#3a2d28]">
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Qué es un Biotest?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    Es realizar de manera presencial a tu cuerpo una serie de estudios y evaluaciones que te dicen cómo está y en qué estado se encuentra.
+                </div>
+            </details>
+
+            <details class="group border-b border-[#3a2d28]">
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Para qué sirve el Biotest?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    Para conocer el estado actual de tu cuerpo y las condiciones en las que se encuentra, y con tu objetivo personal llevar a cabo un plan de alimentación y un programa de entrenamiento físico.
+                </div>
+            </details>
+
+            <details class="group border-b border-[#3a2d28]">
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Cómo perder peso?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    Podemos considerar lo siguiente:
+                    <ul class="list-disc pl-5">
+                        <li>Reduce la ingesta de azúcares y almidones (carbohidratos)</li>
+                        <li>Consume proteína</li>
+                        <li>Levanta pesas 3 veces por semana</li>
+                        <li>Haz ejercicio cardiovascular: caminar, trotar, correr, bicicleta o nadar</li>
+                    </ul>
+                    ¡Acércate para recibir tu plan personalizado!
+                </div>
+            </details>
+
+            <details class="group border-b border-[#3a2d28]">
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Por qué es importante tener una buena alimentación?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    Nos ayuda a aportar todos los nutrientes esenciales como proteínas, hidratos de carbono, lípidos, vitaminas, minerales y agua. Una buena alimentación previene enfermedades como la obesidad, hipertensión, enfermedades cardiovasculares, osteoporosis, diabetes (tipo 2) y algunos tipos de cáncer.
+                </div>
+            </details>
+
+            <details class="group border-b border-[#3a2d28]">
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Cómo sé que me estoy alimentando correctamente?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    La base de una alimentación saludable es consumir en forma equilibrada todos los alimentos disponibles. ¡Acércate para recibir tu plan personalizado!
+                </div>
+            </details>
+
+            <details class="group border-b border-[#3a2d28]">
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Es necesaria la suplementación?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    Los alimentos que ingerimos en la actualidad están sometidos a numerosos procesos que afectan a su valor nutricional. Por tanto, la suplementación nutricional es clave para incorporar a nuestro organismo aquellos nutrientes que ya no contiene nuestra dieta.
+                </div>
+            </details>
+
+            <details class="group border-b border-[#3a2d28]">
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Es peligrosa la suplementación?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    Los suplementos que se venden en negocios de productos de nutrición son seguros siempre y cuando se sigan las instrucciones de los fabricantes. Si los consumes en cantidades mayores a los niveles recomendados sí puede haber consecuencias. ¡Nuestros planes llevan asesoría en suplementación!
+                </div>
+            </details>
+
+            <details class="group border-b border-[#3a2d28]">
+                <summary class="flex cursor-pointer list-none justify-between gap-3 py-4 font-disp text-[23px] leading-[1.15] font-extrabold italic uppercase after:text-[30px] after:leading-[.8] after:text-fire after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
+                    ¿Qué beneficios tiene ejercitarme?
+                </summary>
+                <div class="max-w-[65ch] pb-container text-muted">
+                    <ul class="list-disc pl-5">
+                        <li>Evitarás la acumulación de grasa corporal</li>
+                        <li>Mejora el funcionamiento de órganos vitales</li>
+                        <li>Te hará sentir mejor y con más energía</li>
+                        <li>Ayuda a calmar la ansiedad y combatir el estrés</li>
+                        <li>Ayuda a mejorar tu figura</li>
+                        <li>Mejorará tu fuerza de voluntad y disciplina</li>
+                        <li>Entrenar con tus amigos es divertido</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </section>
 </PageLayout>
