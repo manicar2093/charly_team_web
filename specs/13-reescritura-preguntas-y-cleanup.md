@@ -1,6 +1,6 @@
 # SPEC 13 — Reescritura de preguntas + cleanup del diseño viejo
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 09, SPEC 10, SPEC 11, SPEC 12
 > **Date:** 2025-12-28
 > **Objective:** Reescribir el FAQ como `preguntas.astro` con `<details>` nativos y contenido inline (sin data file ni `set:html`), eliminar todos los componentes obsoletos, y limpiar los assets de Bootstrap/Boxicons/Swiper del directorio `public/assets/`. GLightbox se mantiene para la funcionalidad de suplementos.
@@ -68,19 +68,19 @@ No se introduce nuevo data model. El contenido de las 9 preguntas vive como mark
 
 ## Acceptance criteria
 
-- [ ] `npm run build` sin errores.
-- [ ] `preguntas.astro` contiene las 9 preguntas con contenido correcto como markup inline.
-- [ ] Los `<details>` tienen estilo con Tailwind (summary con `+`/`−`, border-bottom, cursor-pointer).
-- [ ] `preguntas.astro` muestra todas las preguntas en acordeón.
-- [ ] La primera pregunta está abierta por defecto (atributo `open`).
-- [ ] `/faq` redirige a `/preguntas`.
-- [ ] Componentes obsoletos eliminados (`Header.astro`, `Hero.astro`, `PageHero.astro`, `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`).
-- [ ] `public/assets/vendor/` sin Bootstrap/Boxicons/Swiper/remixicon.
-- [ ] GLightbox se mantiene en `public/assets/vendor/glightbox/`.
-- [ ] `public/assets/css/style.css` y `public/assets/js/main.js` eliminados.
-- [ ] Imágenes huérfanas movidas a `_unused_img/` con estructura preservada.
-- [ ] Las 6 rutas cargan sin errores de consola.
-- [ ] El `<details>` funciona sin JavaScript (nativo del navegador).
+- [x] `npm run build` sin errores.
+- [x] `preguntas.astro` contiene las 9 preguntas con contenido correcto como markup inline.
+- [x] Los `<details>` tienen estilo con Tailwind (summary con `+`/`−`, border-bottom, cursor-pointer).
+- [x] `preguntas.astro` muestra todas las preguntas en acordeón.
+- [x] La primera pregunta está abierta por defecto (atributo `open`).
+- [x] `/faq` redirige a `/preguntas`.
+- [x] Componentes obsoletos eliminados (`Header.astro`, `Hero.astro`, `PageHero.astro`, `FAQ.astro`, `Slider.astro`, `GridPhotos.astro`, `Service.astro`).
+- [x] `public/assets/vendor/` sin Bootstrap/Boxicons/Swiper/remixicon.
+- [x] GLightbox se mantiene en `public/assets/vendor/glightbox/`.
+- [x] `public/assets/css/style.css` y `public/assets/js/main.js` eliminados.
+- [x] Imágenes huérfanas movidas a `_unused_img/` con estructura preservada.
+- [x] Las 6 rutas cargan sin errores de consola.
+- [x] El `<details>` funciona sin JavaScript (nativo del navegador).
 
 ## Decisions
 
