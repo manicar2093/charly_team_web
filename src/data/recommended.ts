@@ -25,4 +25,15 @@ export const recommended: Recommended[] = [
             { type: "instagram", label: "Instagram", url: "https://www.instagram.com/marianatuma.psicologa" },
         ],
     },
+    {
+        name: "Elisa Charaf",
+        role: "Centro Holístico Elíkos",
+        description: "Cama de Fisioterapia, Barras de Access, BEM Therapy y Rodillera Térmica. Tecnología, salud, bienestar y relajación.",
+        imgSrc: "assets/img/recomendados/recomendado_2.jpg",
+        imgAlt: "Elisa Charaf",
+        socials: [
+            { type: "whatsapp", label: "WhatsApp", url: "https://wa.me/525530191805" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/elikos81" },
+        ],
+    },
 ];
