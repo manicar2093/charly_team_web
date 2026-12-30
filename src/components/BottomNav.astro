@@ -11,7 +11,7 @@ const currentPath = Astro.url.pathname;
     return (
       <a
         href={item.href}
-        class="flex min-h-14 flex-1 flex-col items-center gap-[3px] py-2 font-disp text-xs font-semibold uppercase text-muted aria-[current=page]:text-fire"
+        class="flex min-h-14 flex-1 flex-col items-center gap-0.75 py-2 font-disp text-xs font-semibold uppercase text-muted aria-[current=page]:text-fire"
         aria-current={isActive ? "page" : undefined}
       >
         <Icon name={item.icon} />
