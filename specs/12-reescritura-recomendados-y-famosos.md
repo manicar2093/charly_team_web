@@ -1,6 +1,6 @@
 # SPEC 12 — Reescritura de expertos + nueva página "Con los famosos"
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** SPEC 09, SPEC 10
 > **Date:** 2025-12-28
 > **Objective:** Reescribir `expertos.astro` (renombrado desde `recomendados.astro` en SPEC 10) con el nuevo diseño (tarjeta con imagen, bio, botones WhatsApp + Instagram con SVGs) y crear la nueva página `famosos.astro` (grid de fotos de celebridades).
