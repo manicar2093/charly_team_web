@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   redirects: {
-    '/recomendados': '/expertos'
+    '/recomendados': '/expertos',
+    '/faq': '/preguntas'
   },
   vite: {
     plugins: [tailwindcss()]
